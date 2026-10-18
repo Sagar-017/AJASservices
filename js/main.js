@@ -1,3 +1,0 @@
-window.addEventListener('DOMContentLoaded', () => {
-  // ... existing code ...
-}); 

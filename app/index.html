@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Staff portal | AJAS Services</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="portal">
+<header class="topbar">
+  <a class="brand" href="#/"><img src="../favicon.svg" alt="" width="30" height="30"><span>AJAS <small>Portal</small></span></a>
+  <nav id="nav" class="tabs" aria-label="Portal sections"></nav>
+  <div class="usermenu">
+    <button id="userBtn" class="userbtn" aria-haspopup="true" aria-expanded="false"></button>
+    <div id="userPop" class="pop" hidden>
+      <a href="../index.html">View public website</a>
+      <button id="pwBtn">Change my password</button>
+      <button id="outBtn">Sign out</button>
+    </div>
+  </div>
+</header>
+<main id="view" class="view"><div class="spinner"></div></main>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

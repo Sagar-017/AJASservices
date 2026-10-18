@@ -1,100 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | AJAS Services</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff login | AJAS Services</title>
+<meta name="description" content="Sign in to the AJAS Services staff portal.">
+<meta name="theme-color" content="#1d4b73">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
 </head>
+<body data-page="login">
+<div id="site-header"></div>
+<main>
 
-<body>
-    <!-- Top Certification Ribbon -->
-    <div class="certification-ribbon">
-        <div class="container">
-            <div class="ribbon-links">
-                <a href="#" class="ribbon-link">ISO 9001:2015</a>
-                <a href="#" class="ribbon-link">ISO 14001:2015</a>
-                <a href="#" class="ribbon-link">ISO 45001:2018</a>
-                <a href="#" class="ribbon-link">HACCP</a>
-                <a href="#" class="ribbon-link">FSSC 22000</a>
-            </div>
-        </div>
-    </div>
-    <header class="header">
-        <div class="container">
-            <nav class="navbar">
-                <div class="navbar-brand">
-                    <h1 class="logo">AJAS Services</h1>
-                </div>
-                <button class="navbar-toggle" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="navbar-menu">
-                    <li><a href="/" class="nav-link">Home</a></li>
-                    <li><a href="objective.html" class="nav-link">Objective</a></li>
-                    <li><a href="about.html" class="nav-link">About</a></li>
-                    <li><a href="services.html" class="nav-link">Services</a></li>
-                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
-                    <li><a href="login.html" class="nav-link active">Login</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    <main>
-        <div class="login-box" id="loginContainer">
-            <h2>Select Role</h2>
-            <button class="role-btn" id="adminBtn">Admin</button>
-            <button class="role-btn" id="clientBtn">Client</button>
-            <button class="role-btn" id="employeeBtn">Employee</button>
-        </div>
-        <div id="maintenance-modal" class="modal" style="display:none;">
-            <div class="modal-content">
-                <span class="close-modal" id="close-modal">&times;</span>
-                <p>This section is under maintenance.</p>
-            </div>
-        </div>
-    </main>
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4 class="footer-title">Useful Websites</h4>
-                    <div class="footer-links">
-                        <a href="https://www.nbqp.gov.in" target="_blank" rel="noopener"
-                            class="footer-link">NBQP-QCI</a>
-                        <a href="https://www.mpeda.gov.in" target="_blank" rel="noopener" class="footer-link">MPEDA</a>
-                        <a href="https://www.fssai.gov.in" target="_blank" rel="noopener" class="footer-link">FSSAI</a>
-                        <a href="https://www.iso.org" target="_blank" rel="noopener" class="footer-link">ISO</a>
-                        <a href="https://www.haccpalliance.org" target="_blank" rel="noopener" class="footer-link">HACCP
-                            Alliance</a>
-                        <a href="https://www.fssc22000.com" target="_blank" rel="noopener" class="footer-link">FSSC
-                            22000</a>
-                        <a href="https://www.bsigroup.com" target="_blank" rel="noopener" class="footer-link">BSI
-                            Group</a>
-                        <a href="https://www.dnv.com" target="_blank" rel="noopener" class="footer-link">DNV</a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4 class="footer-title">Contact Information</h4>
-                    <div class="contact-info">
-                        <p><strong>AJAS Services</strong></p>
-                        <p>Professional Consulting & Certification</p>
-                        <p>Email: info@ajasservices.com</p>
-                        <p>Phone: +91-XXXXXXXXXX</p>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 AJAS Services. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-    <script src="assets/js/main.js"></script>
-    <script type="module" src="js/login.js"></script>
+<div class="login-wrap"><div class="login-card">
+  <h1>Staff login</h1><p style="color:var(--muted)">Sign in to see your calendar, the planner and registrations you have access to.</p>
+  <div id="loggedIn" hidden><p>You are signed in as <b id="who"></b>.</p><a class="btn btn-primary" href="app/index.html" style="width:100%">Open portal</a><p style="margin-top:1rem"><button class="linklike" id="switchUser">Sign in as someone else</button></p></div>
+  <form id="loginForm" novalidate>
+    <div id="loginErr" class="form-error" hidden></div><div id="loginOk" class="form-ok" hidden style="margin-bottom:1rem"></div>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label><div class="pw-wrap"><input id="password" type="password" autocomplete="current-password" required><button type="button" id="showPw">Show</button></div></div>
+    <div class="field" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem"><label class="check"><input type="checkbox" id="remember" checked> Keep me signed in</label><button type="button" class="linklike" id="forgot">Forgot password?</button></div>
+    <button class="btn btn-primary" type="submit" style="width:100%">Sign in</button>
+  </form>
+</div></div>
+</main>
+<div id="site-footer"></div>
+<script type="module" src="js/layout.js"></script>
+<script type="module" src="js/login.js"></script>
 </body>
-
 </html>
