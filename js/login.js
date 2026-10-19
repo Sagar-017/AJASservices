@@ -32,6 +32,6 @@ $("forgot").onclick = async () => {
   const email = $("email").value.trim();
   if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "Type your email address above first, then click 'Forgot password?'."; err.hidden = false; return; }
   err.hidden = true;
-  try { await pb.collection("users").requestPasswordReset(email); } catch { /* do not reveal whether the email exists */ }
+  try { await pb.collection("ajas_staff").requestPasswordReset(email); } catch { /* do not reveal whether the email exists */ }
   const ok = $("loginOk"); ok.textContent = "If this email belongs to a staff account, a password reset link has been sent. If nothing arrives, ask the Admin to set a new password for you."; ok.hidden = false;
 };

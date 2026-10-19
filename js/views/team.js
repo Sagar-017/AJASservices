@@ -5,7 +5,7 @@ import { esc, modal, confirmBox, toast, errMsg, busy, randomPassword } from "../
 export async function mount(root) {
   if (!isAdmin()) { root.innerHTML = `<div class="form-error">Only the Admin can manage the team.</div>`; return; }
   let users = [];
-  const load = async () => { users = await pb.collection("users").getFullList({ sort: "name" }); };
+  const load = async () => { users = await pb.collection("ajas_staff").getFullList({ sort: "name" }); };
 
   function draw() {
     root.innerHTML = `<div class="page-title"><h1>Team &amp; access</h1><div class="toolbar" style="margin:0"><button class="btn btn-ghost" data-bulk>Add several people</button><button class="btn btn-primary" data-new>+ Add person</button></div></div>
@@ -21,7 +21,7 @@ export async function mount(root) {
 
   async function createUser({ name, email, role = "employee", flags = {} }) {
     const password = randomPassword();
-    await pb.collection("users").create({ name, email, emailVisibility: true, password, passwordConfirm: password, role, can_plan: !!flags.can_plan, can_audits: !!flags.can_audits, can_registrations: !!flags.can_registrations });
+    await pb.collection("ajas_staff").create({ name, email, emailVisibility: true, password, passwordConfirm: password, role, can_plan: !!flags.can_plan, can_audits: !!flags.can_audits, can_registrations: !!flags.can_registrations });
     return { name, email, password };
   }
   function showPasswords(list, title = "Accounts created") {
@@ -72,18 +72,18 @@ export async function mount(root) {
     else if (b.dataset.pw) {
       if (!(await confirmBox(`Set a new temporary password for ${u.name || u.email}? Their old password will stop working.`))) return;
       const password = randomPassword();
-      try { await pb.collection("users").update(u.id, { password, passwordConfirm: password }); showPasswords([{ name: u.name, email: u.email, password }], "New password"); } catch (ex) { toast(errMsg(ex), "err"); }
+      try { await pb.collection("ajas_staff").update(u.id, { password, passwordConfirm: password }); showPasswords([{ name: u.name, email: u.email, password }], "New password"); } catch (ex) { toast(errMsg(ex), "err"); }
     } else if (b.dataset.toggle) {
-      try { await pb.collection("users").update(u.id, { disabled: !u.disabled }); await load(); draw(); toast(u.disabled ? "Account switched off." : "Account switched on.", "ok"); } catch (ex) { toast(errMsg(ex), "err"); }
+      try { await pb.collection("ajas_staff").update(u.id, { disabled: !u.disabled }); await load(); draw(); toast(u.disabled ? "Account switched off." : "Account switched on.", "ok"); } catch (ex) { toast(errMsg(ex), "err"); }
     } else if (b.dataset.del) {
       if (!(await confirmBox(`Delete ${u.name || u.email}? ALL of their planner tasks are deleted too. Consider “Switch off” instead.`, { okText: "Delete person", danger: true }))) return;
-      try { await pb.collection("users").delete(u.id); await load(); draw(); toast("Deleted.", "ok"); } catch (ex) { toast(errMsg(ex), "err"); }
+      try { await pb.collection("ajas_staff").delete(u.id); await load(); draw(); toast("Deleted.", "ok"); } catch (ex) { toast(errMsg(ex), "err"); }
     }
   });
   root.addEventListener("change", async (e) => {
     const t = e.target, id = t.dataset.id || t.dataset.role; if (!id) return;
     const body = t.dataset.role ? { role: t.value } : { [t.dataset.flag]: t.checked };
-    try { const r = await pb.collection("users").update(id, body); Object.assign(users.find((x) => x.id === id), r); toast("Saved.", "ok"); if (t.dataset.role) draw(); } catch (ex) { toast(errMsg(ex), "err"); await load(); draw(); }
+    try { const r = await pb.collection("ajas_staff").update(id, body); Object.assign(users.find((x) => x.id === id), r); toast("Saved.", "ok"); if (t.dataset.role) draw(); } catch (ex) { toast(errMsg(ex), "err"); await load(); draw(); }
   });
   await load(); draw();
 }

@@ -7,9 +7,9 @@ export async function mount(root) {
   if (!can.audits()) { root.innerHTML = `<div class="form-error">You do not have access to manage audits. Please ask the Admin.</div>`; return; }
   let audits = [], counts = {};
   async function load() {
-    audits = await pb.collection("audits").getFullList({ sort: "-audit_date" });
+    audits = await pb.collection("ajas_audits").getFullList({ sort: "-audit_date" });
     counts = {};
-    if (can.registrations()) { try { (await pb.collection("registrations").getFullList({ fields: "audit" })).forEach((r) => { counts[r.audit] = (counts[r.audit] || 0) + 1; }); } catch { counts = {}; } }
+    if (can.registrations()) { try { (await pb.collection("ajas_registrations").getFullList({ fields: "audit" })).forEach((r) => { counts[r.audit] = (counts[r.audit] || 0) + 1; }); } catch { counts = {}; } }
   }
   const showCounts = () => can.registrations();
   function draw() {
@@ -45,7 +45,7 @@ export async function mount(root) {
         description: m.$("#aDesc").value.trim().split("\n").map(esc).join("<br>"), published: m.$("#aPub").checked };
       if (!data.title || !data.audit_date) { err.textContent = "Please fill the title and the date."; err.hidden = false; return; }
       try {
-        if (a) await pb.collection("audits").update(a.id, data); else await pb.collection("audits").create({ ...data, created_by: me().id });
+        if (a) await pb.collection("ajas_audits").update(a.id, data); else await pb.collection("ajas_audits").create({ ...data, created_by: me().id });
         m.close(); toast("Saved.", "ok"); await load(); draw();
       } catch (e) { err.textContent = errMsg(e); err.hidden = false; }
     });
@@ -58,7 +58,7 @@ export async function mount(root) {
     else if (b.dataset.del) {
       const n = counts[b.dataset.del] || 0;
       if (await confirmBox(`Delete this audit${n ? ` and its ${n} registration(s)` : ""}? This cannot be undone. (To just hide it, edit it and untick “Show on the website”.)`, { okText: "Delete", danger: true })) {
-        try { await pb.collection("audits").delete(b.dataset.del); await load(); draw(); toast("Deleted.", "ok"); } catch (ex) { toast(errMsg(ex), "err"); }
+        try { await pb.collection("ajas_audits").delete(b.dataset.del); await load(); draw(); toast("Deleted.", "ok"); } catch (ex) { toast(errMsg(ex), "err"); }
       }
     }
   });

@@ -19,7 +19,7 @@ form?.addEventListener("submit", (e) => {
     if (v.website) return;
     if (!v.name.trim() || !v.phone.trim() || !/^\S+@\S+\.\S+$/.test(v.email)) { err.textContent = "Please enter your name, phone and a valid email."; err.hidden = false; return; }
     try {
-      delete v.website; await pb.collection("enquiries").create(v);
+      delete v.website; await pb.collection("ajas_enquiries").create(v);
       document.getElementById("enqFields").hidden = true; document.getElementById("enqOk").hidden = false;
     } catch (ex) { err.textContent = errMsg(ex); err.hidden = false; }
   });

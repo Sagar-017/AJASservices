@@ -1,7 +1,11 @@
 // The only file you normally need to edit.
 // PB_URL = address of your PocketBase server (the database).
-const onThisComputer = ["localhost", "127.0.0.1"].includes(location.hostname);
-export const PB_URL = onThisComputer ? "http://127.0.0.1:8090" : "https://paperfree.bigbeetle.net";
+// Always uses the shared AJAS PocketBase server, also when you open the site from VS Code.
+// (To test against another server, run in the browser console:  localStorage.ajas_pb_url = "http://127.0.0.1:8090")
+const DEFAULT_PB = "https://paperfree.bigbeetle.net";
+let override = "";
+try { override = localStorage.getItem("ajas_pb_url") || ""; } catch { /* ignore */ }
+export const PB_URL = override || DEFAULT_PB;
 
 export const COMPANY = {
   name: "AJAS Services",

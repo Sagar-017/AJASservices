@@ -64,8 +64,8 @@ function changePassword() {
     if (b !== c) { err.textContent = "The two new passwords do not match."; err.hidden = false; return; }
     try {
       const u = me();
-      await pb.collection("users").update(u.id, { oldPassword: a, password: b, passwordConfirm: c });
-      await pb.collection("users").authWithPassword(u.email, b);
+      await pb.collection("ajas_staff").update(u.id, { oldPassword: a, password: b, passwordConfirm: c });
+      await pb.collection("ajas_staff").authWithPassword(u.email, b);
       m.close(); toast("Password changed.", "ok");
     } catch (e) { err.textContent = e.response?.data?.oldPassword ? "Your current password is not correct." : errMsg(e); err.hidden = false; }
   });

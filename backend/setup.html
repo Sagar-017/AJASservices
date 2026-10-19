@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>AJAS database setup</title>
+<link rel="stylesheet" href="../css/base.css">
+<style>body{padding:24px 16px}.box{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem;box-shadow:var(--shadow)}
+pre{background:#0f2537;color:#d8e6f2;padding:1rem;border-radius:10px;white-space:pre-wrap;font-size:.85rem;max-height:340px;overflow:auto}.safe{background:#e9f7ef;border:1px solid #b9e2cd;padding:.8rem 1rem;border-radius:10px;font-size:.92rem}</style></head>
+<body><div class="box">
+<h1>AJAS database setup</h1>
+<p class="safe"><b>Safe by design:</b> this page only <b>adds</b> new collections named <code>ajas_*</code>. It never deletes, renames or edits any existing collection, record or rule. If an <code>ajas_*</code> collection already exists it is skipped.</p>
+<div class="field"><label for="url">PocketBase address</label><input id="url" type="text"></div>
+<div class="row"><div class="field"><label for="em">PocketBase superuser email</label><input id="em" type="email" autocomplete="username"></div>
+<div class="field"><label for="pw">Superuser password</label><input id="pw" type="password" autocomplete="current-password"></div></div>
+<p style="font-size:.85rem;color:var(--muted)">These details are used only in this browser tab to talk to your PocketBase and are not saved anywhere. (This is the account you use to open the PocketBase <code>/_/</code> dashboard.)</p>
+<p><button class="btn btn-ghost" id="check">1. Check only (changes nothing)</button> <button class="btn btn-primary" id="go" disabled>2. Create the missing AJAS collections</button></p>
+<pre id="log">Waiting…</pre>
+</div>
+<script type="module">
+import PocketBase from "../vendor/pocketbase.es.mjs";
+import { PB_URL } from "../js/config.js";
+const $ = (id) => document.getElementById(id), log = (t) => { $("log").textContent += "\n" + t; $("log").scrollTop = 1e9; };
+$("url").value = PB_URL; $("log").textContent = "Step 1 first. Nothing is changed until you press step 2.";
+let pb, plan;
+async function connect() {
+  pb = new PocketBase($("url").value.trim()); pb.autoCancellation(false);
+  await pb.collection("_superusers").authWithPassword($("em").value.trim(), $("pw").value);
+  const existing = await pb.collections.getFullList();
+  if (existing.length && !existing.some((c) => Array.isArray(c.fields))) throw new Error("This PocketBase is older than v0.23. Please tell the developer which version it is (dashboard → bottom-left or Settings).");
+  return existing;
+}
+const defs = async () => (await (await fetch("ajas-collections.json")).json()).collections;
+$("check").onclick = async () => {
+  $("log").textContent = "Connecting…"; $("go").disabled = true;
+  try {
+    const existing = await connect(), have = new Set(existing.map((c) => c.name)), all = await defs();
+    log(`Connected. Your PocketBase has ${existing.length} collections (they will not be touched):\n  ${existing.filter((c) => !c.name.startsWith("_")).map((c) => c.name).join(", ")}\n`);
+    plan = all.filter((d) => !have.has(d.name));
+    for (const d of all) log(have.has(d.name) ? `  = ${d.name}: already exists, will be skipped` : `  + ${d.name}: will be CREATED`);
+    if (plan.length) { log("\nLooks fine? Press step 2."); $("go").disabled = false; } else log("\nNothing to do - everything is already set up.");
+  } catch (e) { log("\nERROR: " + (e.message || e)); }
+};
+$("go").onclick = async () => {
+  $("go").disabled = true; log("\nCreating…");
+  try {
+    const existing = await pb.collections.getFullList(), ids = Object.fromEntries(existing.map((c) => [c.name, c.id]));
+    for (const d of plan) {
+      const body = JSON.parse(JSON.stringify(d));
+      body.fields = body.fields.map((f) => { if (f.collection) { if (!ids[f.collection]) throw new Error(`${d.name}: missing ${f.collection}`); f.collectionId = ids[f.collection]; delete f.collection; } return f; });
+      try { const r = await pb.collections.create(body); ids[d.name] = r.id; log(`  ✔ created ${d.name}`); }
+      catch (e) { log(`  ✘ ${d.name} failed: ${e.message} ${JSON.stringify(e.response?.data || {})}`); throw new Error("Stopped. Nothing else was changed. Send this log to the developer."); }
+    }
+    log("\nDONE. Next: open the ajas_staff collection in the PocketBase dashboard → New record → create your admin (role = admin).");
+  } catch (e) { log("\nERROR: " + (e.message || e)); }
+};
+</script></body></html>

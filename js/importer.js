@@ -46,7 +46,7 @@ export async function openImporter({ year, users, onDone }) {
       const tasks = buildTasks(parsed.sheets, target.year);
       const counts = {}; tasks.forEach((t) => { counts[t.category] = (counts[t.category] || 0) + 1; });
       let existing = 0;
-      try { existing = (await pb.collection("planner_tasks").getList(1, 1, { filter: `start_date >= "${target.year}-01-01 00:00:00.000Z" && start_date <= "${target.year}-12-31 23:59:59.999Z"` })).totalItems; } catch { /* */ }
+      try { existing = (await pb.collection("ajas_tasks").getList(1, 1, { filter: `start_date >= "${target.year}-01-01 00:00:00.000Z" && start_date <= "${target.year}-12-31 23:59:59.999Z"` })).totalItems; } catch { /* */ }
       const used = new Set(parsed.sheets.flatMap((s) => s.cells.map((c) => c.person)));
       body.innerHTML = `${steps(2)}
         <div class="form-ok" style="margin-bottom:1rem"><b>${esc(fileName)}</b>: ${parsed.sheets.length} month sheets (${parsed.sheets.map((s) => MONTHS[s.month].slice(0, 3)).join(", ")}), ${names.length} people, <b>${tasks.length}</b> plan entries.</div>
@@ -95,7 +95,7 @@ export async function openImporter({ year, users, onDone }) {
     const stat = (t) => (body.querySelector("#stat").textContent = t), bar = (f) => (body.querySelector("#bar").style.width = Math.round(f * 100) + "%");
     try {
       // year record
-      try { await pb.collection("plan_years").getFirstListItem(`year = ${y}`); } catch { await pb.collection("plan_years").create({ year: y }); }
+      try { await pb.collection("ajas_plan_years").getFirstListItem(`year = ${y}`); } catch { await pb.collection("ajas_plan_years").create({ year: y }); }
       // people
       const idOf = {}, created = [];
       for (const p of people) {
@@ -104,17 +104,17 @@ export async function openImporter({ year, users, onDone }) {
         else {
           stat(`Creating login for ${p.n}…`);
           const password = randomPassword();
-          const u = await pb.collection("users").create({ name: p.n, email: p.email, emailVisibility: true, password, passwordConfirm: password, role: "employee" });
+          const u = await pb.collection("ajas_staff").create({ name: p.n, email: p.email, emailVisibility: true, password, passwordConfirm: password, role: "employee" });
           idOf[p.n] = u.id; created.push({ name: p.n, email: p.email, password });
         }
       }
       if (mode === "replace") {
         stat(`Clearing the old ${y} plan…`);
-        const old = await pb.collection("planner_tasks").getFullList({ filter: `start_date >= "${y}-01-01 00:00:00.000Z" && start_date <= "${y}-12-31 23:59:59.999Z"`, fields: "id" });
-        await pool(old, 8, (r) => pb.collection("planner_tasks").delete(r.id), (d, n) => bar(d / n * 0.3));
+        const old = await pb.collection("ajas_tasks").getFullList({ filter: `start_date >= "${y}-01-01 00:00:00.000Z" && start_date <= "${y}-12-31 23:59:59.999Z"`, fields: "id" });
+        await pool(old, 8, (r) => pb.collection("ajas_tasks").delete(r.id), (d, n) => bar(d / n * 0.3));
       }
       const mine = me().id;
-      await pool(todo, 8, (t) => pb.collection("planner_tasks").create({ assignee: idOf[t.person], title: t.title, category: t.category, start_date: toDb(iso(y, t.month, t.startDay)), end_date: toDb(iso(y, t.month, t.endDay)), created_by: mine }),
+      await pool(todo, 8, (t) => pb.collection("ajas_tasks").create({ assignee: idOf[t.person], title: t.title, category: t.category, start_date: toDb(iso(y, t.month, t.startDay)), end_date: toDb(iso(y, t.month, t.endDay)), created_by: mine }),
         (d, n) => { stat(`Saving plan… ${d} of ${n}`); bar(0.3 + d / n * 0.7); });
       bar(1);
       body.innerHTML = `${steps(3)}<div class="form-ok"><b>Done!</b> ${todo.length} entries were added to the ${y} plan${skipped.size ? ` (${skipped.size} skipped ${skipped.size === 1 ? "person" : "people"})` : ""}. Everyone can now see their own tasks when they sign in.</div>

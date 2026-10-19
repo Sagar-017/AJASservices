@@ -10,8 +10,8 @@ export async function mount(root) {
   const auditOf = (id) => st.audits.find((a) => a.id === id);
 
   async function load() {
-    st.audits = await pb.collection("audits").getFullList({ sort: "-audit_date" });
-    st.regs = await pb.collection("registrations").getFullList({ sort: "-created" });
+    st.audits = await pb.collection("ajas_audits").getFullList({ sort: "-audit_date" });
+    st.regs = await pb.collection("ajas_registrations").getFullList({ sort: "-created" });
   }
   const rows = () => st.regs.filter((r) => (!st.audit || r.audit === st.audit) && (!st.status || (r.status || "new") === st.status) &&
     (!st.q || [r.full_name, r.email, r.phone, r.company].join(" ").toLowerCase().includes(st.q.toLowerCase())));
@@ -50,17 +50,17 @@ export async function mount(root) {
     else if (b.dataset.csv !== undefined) exportCSV(`AJAS-registrations-${new Date().toISOString().slice(0, 10)}.csv`, HEAD, tableData());
     else if (b.dataset.print !== undefined) print();
     else if (b.dataset.del) confirmBox("Delete this registration? This cannot be undone.", { okText: "Delete", danger: true }).then(async (ok) => {
-      if (!ok) return; try { await pb.collection("registrations").delete(b.dataset.del); st.regs = st.regs.filter((r) => r.id !== b.dataset.del); draw(); toast("Deleted.", "ok"); } catch (ex) { toast(errMsg(ex), "err"); }
+      if (!ok) return; try { await pb.collection("ajas_registrations").delete(b.dataset.del); st.regs = st.regs.filter((r) => r.id !== b.dataset.del); draw(); toast("Deleted.", "ok"); } catch (ex) { toast(errMsg(ex), "err"); }
     });
   });
   root.addEventListener("change", async (e) => {
     const t = e.target;
     if (t.id === "fAudit") { st.audit = t.value; draw(); } else if (t.id === "fStatus") { st.status = t.value; draw(); }
-    else if (t.dataset.status) { try { await pb.collection("registrations").update(t.dataset.status, { status: t.value }); st.regs.find((r) => r.id === t.dataset.status).status = t.value; toast("Status updated.", "ok"); } catch (ex) { toast(errMsg(ex), "err"); } }
+    else if (t.dataset.status) { try { await pb.collection("ajas_registrations").update(t.dataset.status, { status: t.value }); st.regs.find((r) => r.id === t.dataset.status).status = t.value; toast("Status updated.", "ok"); } catch (ex) { toast(errMsg(ex), "err"); } }
   });
   root.addEventListener("input", (e) => { if (e.target.id === "fQ") { st.q = e.target.value; const pos = e.target.selectionStart; draw(); const q = root.querySelector("#fQ"); q.focus(); q.setSelectionRange(pos, pos); } });
 
   await load(); draw();
-  let timer; pb.collection("registrations").subscribe("*", () => { clearTimeout(timer); timer = setTimeout(async () => { try { st.regs = await pb.collection("registrations").getFullList({ sort: "-created" }); draw(); } catch { /* */ } }, 500); }).catch(() => {});
-  return () => { clearTimeout(timer); pb.collection("registrations").unsubscribe("*").catch(() => {}); };
+  let timer; pb.collection("ajas_registrations").subscribe("*", () => { clearTimeout(timer); timer = setTimeout(async () => { try { st.regs = await pb.collection("ajas_registrations").getFullList({ sort: "-created" }); draw(); } catch { /* */ } }, 500); }).catch(() => {});
+  return () => { clearTimeout(timer); pb.collection("ajas_registrations").unsubscribe("*").catch(() => {}); };
 }

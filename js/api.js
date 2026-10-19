@@ -40,7 +40,7 @@ export const ROLE_LABEL = { admin: "Admin", hr: "HR", employee: "Employee" };
 
 export async function login(email, password, remember) {
   store.remember = remember;
-  return pb.collection("users").authWithPassword(email.trim(), password);
+  return pb.collection("ajas_staff").authWithPassword(email.trim(), password);
 }
 export function logout() { pb.authStore.clear(); }
 
@@ -48,7 +48,7 @@ export function logout() { pb.authStore.clear(); }
 // and refresh their name / access from the server every time the portal opens.
 export async function requireLogin() {
   if (!pb.authStore.isValid) { location.replace("../login.html?next=app"); return null; }
-  try { await pb.collection("users").authRefresh(); }
+  try { await pb.collection("ajas_staff").authRefresh(); }
   catch (e) { if (e.status === 401 || e.status === 403 || e.status === 404) { logout(); location.replace("../login.html?next=app"); return null; } }
   return me();
 }

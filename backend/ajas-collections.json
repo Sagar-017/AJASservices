@@ -1,0 +1,372 @@
+{
+  "_note": "DO NOT import this file in the PocketBase dashboard. Open backend/setup.html instead - it only ADDS the ajas_* collections and never deletes or changes anything else.",
+  "collections": [
+    {
+      "name": "ajas_staff",
+      "type": "auth",
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "max": 120
+        },
+        {
+          "name": "role",
+          "type": "select",
+          "values": [
+            "admin",
+            "hr",
+            "employee"
+          ],
+          "maxSelect": 1
+        },
+        {
+          "name": "can_plan",
+          "type": "bool"
+        },
+        {
+          "name": "can_audits",
+          "type": "bool"
+        },
+        {
+          "name": "can_registrations",
+          "type": "bool"
+        },
+        {
+          "name": "disabled",
+          "type": "bool"
+        }
+      ],
+      "indexes": [],
+      "listRule": "@request.auth.id != \"\"",
+      "viewRule": "@request.auth.id != \"\"",
+      "createRule": "@request.auth.role = \"admin\"",
+      "updateRule": "@request.auth.role = \"admin\" || (id = @request.auth.id && @request.body.role:isset = false && @request.body.can_plan:isset = false && @request.body.can_audits:isset = false && @request.body.can_registrations:isset = false && @request.body.disabled:isset = false)",
+      "deleteRule": "@request.auth.role = \"admin\"",
+      "authRule": "disabled != true",
+      "passwordAuth": {
+        "enabled": true,
+        "identityFields": [
+          "email"
+        ]
+      }
+    },
+    {
+      "name": "ajas_plan_years",
+      "type": "base",
+      "fields": [
+        {
+          "name": "year",
+          "type": "number",
+          "required": true,
+          "onlyInt": true,
+          "min": 2000,
+          "max": 2200
+        },
+        {
+          "name": "note",
+          "type": "text"
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_ajas_plan_years_year ON ajas_plan_years (year)"
+      ],
+      "listRule": "@request.auth.id != \"\"",
+      "viewRule": "@request.auth.id != \"\"",
+      "createRule": "(@request.auth.role = \"admin\" || @request.auth.can_plan = true)",
+      "updateRule": "(@request.auth.role = \"admin\" || @request.auth.can_plan = true)",
+      "deleteRule": "(@request.auth.role = \"admin\" || @request.auth.can_plan = true)"
+    },
+    {
+      "name": "ajas_tasks",
+      "type": "base",
+      "fields": [
+        {
+          "name": "assignee",
+          "type": "relation",
+          "required": true,
+          "maxSelect": 1,
+          "cascadeDelete": true,
+          "collection": "ajas_staff"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "category",
+          "type": "select",
+          "required": true,
+          "values": [
+            "client_work",
+            "audit",
+            "internal_audit",
+            "training",
+            "visit",
+            "tbc",
+            "marked",
+            "office",
+            "leave",
+            "holiday",
+            "other"
+          ],
+          "maxSelect": 1
+        },
+        {
+          "name": "start_date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "max": 1000
+        },
+        {
+          "name": "created_by",
+          "type": "relation",
+          "maxSelect": 1,
+          "collection": "ajas_staff"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "onCreate": true,
+          "onUpdate": false
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "onCreate": true,
+          "onUpdate": true
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_ajas_tasks_start ON ajas_tasks (start_date)",
+        "CREATE INDEX idx_ajas_tasks_assignee ON ajas_tasks (assignee)"
+      ],
+      "listRule": "@request.auth.id != \"\" && (assignee = @request.auth.id || (@request.auth.role = \"admin\" || @request.auth.can_plan = true))",
+      "viewRule": "@request.auth.id != \"\" && (assignee = @request.auth.id || (@request.auth.role = \"admin\" || @request.auth.can_plan = true))",
+      "createRule": "(@request.auth.role = \"admin\" || @request.auth.can_plan = true)",
+      "updateRule": "(@request.auth.role = \"admin\" || @request.auth.can_plan = true)",
+      "deleteRule": "(@request.auth.role = \"admin\" || @request.auth.can_plan = true)"
+    },
+    {
+      "name": "ajas_audits",
+      "type": "base",
+      "fields": [
+        {
+          "name": "title",
+          "type": "text",
+          "required": true,
+          "max": 200
+        },
+        {
+          "name": "kind",
+          "type": "select",
+          "values": [
+            "audit",
+            "internal_audit",
+            "training",
+            "seminar",
+            "workshop"
+          ],
+          "maxSelect": 1
+        },
+        {
+          "name": "description",
+          "type": "editor"
+        },
+        {
+          "name": "audit_date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "name": "start_time",
+          "type": "text",
+          "max": 40
+        },
+        {
+          "name": "location",
+          "type": "text",
+          "max": 200
+        },
+        {
+          "name": "last_registration",
+          "type": "date"
+        },
+        {
+          "name": "capacity",
+          "type": "number",
+          "onlyInt": true
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "required": true,
+          "values": [
+            "open",
+            "closed",
+            "cancelled",
+            "completed"
+          ],
+          "maxSelect": 1
+        },
+        {
+          "name": "published",
+          "type": "bool"
+        },
+        {
+          "name": "created_by",
+          "type": "relation",
+          "maxSelect": 1,
+          "collection": "ajas_staff"
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "onCreate": true,
+          "onUpdate": false
+        },
+        {
+          "name": "updated",
+          "type": "autodate",
+          "onCreate": true,
+          "onUpdate": true
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX idx_ajas_audits_date ON ajas_audits (audit_date)"
+      ],
+      "listRule": "published = true || @request.auth.id != \"\"",
+      "viewRule": "published = true || @request.auth.id != \"\"",
+      "createRule": "(@request.auth.role = \"admin\" || @request.auth.can_audits = true)",
+      "updateRule": "(@request.auth.role = \"admin\" || @request.auth.can_audits = true)",
+      "deleteRule": "(@request.auth.role = \"admin\" || @request.auth.can_audits = true)"
+    },
+    {
+      "name": "ajas_registrations",
+      "type": "base",
+      "fields": [
+        {
+          "name": "audit",
+          "type": "relation",
+          "required": true,
+          "maxSelect": 1,
+          "cascadeDelete": true,
+          "collection": "ajas_audits"
+        },
+        {
+          "name": "full_name",
+          "type": "text",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "required": true,
+          "max": 30
+        },
+        {
+          "name": "company",
+          "type": "text",
+          "max": 160
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "values": [
+            "new",
+            "confirmed",
+            "attended",
+            "cancelled"
+          ],
+          "maxSelect": 1
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "onCreate": true,
+          "onUpdate": false
+        }
+      ],
+      "indexes": [
+        "CREATE UNIQUE INDEX idx_ajas_regs_unique ON ajas_registrations (audit, email)"
+      ],
+      "listRule": "@request.auth.id != \"\" && (@request.auth.role = \"admin\" || @request.auth.can_registrations = true)",
+      "viewRule": "@request.auth.id != \"\" && (@request.auth.role = \"admin\" || @request.auth.can_registrations = true)",
+      "createRule": "@request.body.status:isset = false && @request.body.audit.published = true && @request.body.audit.status = \"open\" && (@request.body.audit.last_registration = \"\" || @request.body.audit.last_registration >= @now)",
+      "updateRule": "@request.auth.id != \"\" && (@request.auth.role = \"admin\" || @request.auth.can_registrations = true)",
+      "deleteRule": "@request.auth.id != \"\" && (@request.auth.role = \"admin\" || @request.auth.can_registrations = true)"
+    },
+    {
+      "name": "ajas_enquiries",
+      "type": "base",
+      "fields": [
+        {
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "max": 120
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "required": true,
+          "max": 30
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true
+        },
+        {
+          "name": "company",
+          "type": "text",
+          "max": 160
+        },
+        {
+          "name": "nature",
+          "type": "text",
+          "max": 120
+        },
+        {
+          "name": "service",
+          "type": "text",
+          "max": 120
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "max": 3000
+        },
+        {
+          "name": "created",
+          "type": "autodate",
+          "onCreate": true,
+          "onUpdate": false
+        }
+      ],
+      "indexes": [],
+      "listRule": "@request.auth.id != \"\" && (@request.auth.role = \"admin\" || @request.auth.can_registrations = true)",
+      "viewRule": "@request.auth.id != \"\" && (@request.auth.role = \"admin\" || @request.auth.can_registrations = true)",
+      "createRule": "",
+      "updateRule": null,
+      "deleteRule": "@request.auth.id != \"\" && (@request.auth.role = \"admin\" || @request.auth.can_registrations = true)"
+    }
+  ]
+}

@@ -10,16 +10,22 @@ css/  js/  vendor/                                      styles, code, libraries 
 backend/pb_migrations/1760000000_ajas_setup.js          creates every table + access rule in PocketBase
 ```
 
-## 1. Set up the database (one time)
-1. Use PocketBase **v0.23 or newer** (tested on v0.36).
-2. Copy `backend/pb_migrations/1760000000_ajas_setup.js` into the `pb_migrations` folder that sits next to the `pocketbase` program, then restart PocketBase. It adds the fields to `users` and creates `plan_years`, `planner_tasks`, `audits`, `registrations`, `enquiries` with all access rules. (Old `domain_forms` data is left untouched.)
-3. Open the PocketBase dashboard (`/_/`) → **users** → **New record**: create the first account with email, password, name, and **role = admin**. Tick `emailVisibility`.
-4. In `js/config.js` set `PB_URL` to your PocketBase address (already points to `https://paperfree.bigbeetle.net` when not on localhost).
-5. Recommended in the dashboard: *Settings → Application → Rate limiting* ON (protects the public forms) and *Settings → Mail* (so “Forgot password” emails work).
+## 1. Set up the database (one time, add-only, safe for a shared server)
+AJAS uses its **own** collections, all named `ajas_*` (`ajas_staff` = the AJAS logins, `ajas_plan_years`, `ajas_tasks`, `ajas_audits`, `ajas_registrations`, `ajas_enquiries`). Nothing else on your PocketBase is touched. Needs PocketBase v0.23 or newer.
 
-## 2. Publish
-Upload the folder to Netlify (drag & drop or connect the GitHub repo). Nothing to build.
-To try it on your computer: `python3 -m http.server 8080` inside the folder, open http://localhost:8080 (uses PocketBase on http://127.0.0.1:8090).
+> ⚠ **Do NOT use the dashboard's *Settings → Import collections* for AJAS.** That screen deletes every collection that is not in the file. Use the setup page below, which only ever *adds* missing `ajas_*` collections and skips anything that already exists.
+
+1. Start the site (see step 2 below) and open `http://127.0.0.1:5500/backend/setup.html` (Live Server) .
+2. Enter the PocketBase address and your PocketBase **superuser** email + password (the account for the `/_/` dashboard; used only in that tab, never saved).
+3. Click **1. Check only** - it lists what exists (untouched) and what will be created. Then click **2. Create the missing AJAS collections**.
+4. In the PocketBase dashboard open **ajas_staff → New record**: email (e.g. `admin@ajas.com`), password, name, **role = admin**, tick **emailVisibility** → Create. This is the website login.
+5. `js/config.js` points to `https://paperfree.bigbeetle.net`; change `DEFAULT_PB` if your server is elsewhere.
+6. Recommended: *Settings → Application → Rate limiting* ON (protects the public forms) and *Settings → Mail* (for “Forgot password” emails).
+
+`backend/ajas-collections.json` is the list of collections the setup page creates. (Alternative if you control the server files: copy `backend/pb_migrations/1760000000_ajas_setup.js` into its `pb_migrations` folder and restart - it also only adds `ajas_*` collections.)
+
+## 2. Run / publish
+Open the folder in VS Code → right-click `index.html` → **Open with Live Server** (or `python -m http.server 8080` in the folder). Upload the folder to Netlify (or connect the GitHub repo) to publish; no build step.
 
 ## 3. Who can do what
 | | Admin | HR / Employee with a tick | Everyone else |

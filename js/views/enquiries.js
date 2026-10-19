@@ -4,7 +4,7 @@ import { exportTablePDF, exportCSV } from "../pdf.js";
 
 export async function mount(root) {
   if (!can.registrations()) { root.innerHTML = `<div class="form-error">You do not have access to enquiries. Please ask the Admin.</div>`; return; }
-  let list = await pb.collection("enquiries").getFullList({ sort: "-created" });
+  let list = await pb.collection("ajas_enquiries").getFullList({ sort: "-created" });
   const HEAD = ["#", "Received", "Name", "Phone", "Email", "Company", "Business", "Service wanted", "Message"];
   const data = () => list.map((r, i) => [i + 1, fmtDate((r.created || "").slice(0, 10)), r.name, r.phone, r.email, r.company || "", r.nature || "", r.service || "", r.message || ""]);
   function draw() {
@@ -17,7 +17,7 @@ export async function mount(root) {
     if (b.dataset.pdf !== undefined) busy(b, () => exportTablePDF({ title: "Website enquiries", head: HEAD, body: data(), filename: `AJAS-enquiries-${new Date().toISOString().slice(0, 10)}.pdf`, columnStyles: { 0: { cellWidth: 9 }, 8: { cellWidth: 60 } } }).catch((ex) => toast(errMsg(ex), "err")));
     else if (b.dataset.csv !== undefined) exportCSV(`AJAS-enquiries-${new Date().toISOString().slice(0, 10)}.csv`, HEAD, data());
     else if (b.dataset.del && (await confirmBox("Delete this enquiry?", { okText: "Delete", danger: true }))) {
-      try { await pb.collection("enquiries").delete(b.dataset.del); list = list.filter((r) => r.id !== b.dataset.del); draw(); } catch (ex) { toast(errMsg(ex), "err"); }
+      try { await pb.collection("ajas_enquiries").delete(b.dataset.del); list = list.filter((r) => r.id !== b.dataset.del); draw(); } catch (ex) { toast(errMsg(ex), "err"); }
     }
   });
   draw();

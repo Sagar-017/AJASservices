@@ -4,7 +4,7 @@ import { esc, todayISO, dbDate, fmtDate, MONTHS, parseISO, modal, errMsg, busy }
 import { AUDIT_KINDS } from "./categories.js";
 
 export async function loadUpcomingAudits(limit = 30) {
-  const res = await pb.collection("audits").getList(1, limit, {
+  const res = await pb.collection("ajas_audits").getList(1, limit, {
     filter: `published = true && status != "cancelled" && audit_date >= "${todayISO()} 00:00:00.000Z"`,
     sort: "audit_date,start_time",
   });
@@ -67,7 +67,7 @@ export function openRegister(audit) {
     if (v.website) return; // spam trap
     if (!v.full_name.trim() || !v.phone.trim() || !/^\S+@\S+\.\S+$/.test(v.email)) { err.textContent = "Please fill your name, a valid email and your phone number."; err.hidden = false; return; }
     try {
-      await pb.collection("registrations").create({ audit: audit.id, full_name: v.full_name.trim(), email: v.email.trim(), phone: v.phone.trim(), company: v.company.trim() });
+      await pb.collection("ajas_registrations").create({ audit: audit.id, full_name: v.full_name.trim(), email: v.email.trim(), phone: v.phone.trim(), company: v.company.trim() });
       f.hidden = true; m.$("#regOk").hidden = false; m.$("[data-send]").hidden = true; m.$("[data-close]").textContent = "Close";
     } catch (e) {
       const dup = JSON.stringify(e.response?.data || {}).includes("unique") || /already|unique/i.test(e.response?.message || "");

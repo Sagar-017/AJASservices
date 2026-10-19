@@ -22,17 +22,17 @@ export async function mount(root) {
 
   // ---------------------------------------------------------------- data
   async function loadStatic() {
-    st.users = await pb.collection("users").getFullList({ sort: "name", fields: "id,name,email,role,disabled" });
-    if (full) st.years = (await pb.collection("plan_years").getFullList({ sort: "year" })).map((y) => ({ id: y.id, year: y.year, note: y.note }));
+    st.users = await pb.collection("ajas_staff").getFullList({ sort: "name", fields: "id,name,email,role,disabled" });
+    if (full) st.years = (await pb.collection("ajas_plan_years").getFullList({ sort: "year" })).map((y) => ({ id: y.id, year: y.year, note: y.note }));
   }
   async function loadTasks() {
     const first = addDays(iso(st.year, st.month, 1), -7), last = addDays(iso(st.year, st.month, daysInMonth(st.year, st.month)), 7);
     let filter = `start_date <= "${last} 23:59:59.999Z" && end_date >= "${first} 00:00:00.000Z"`;
     if (st.person) filter += ` && assignee = "${st.person}"`;
-    st.tasks = (await pb.collection("planner_tasks").getFullList({ filter, sort: "start_date,title" })).map(norm);
+    st.tasks = (await pb.collection("ajas_tasks").getFullList({ filter, sort: "start_date,title" })).map(norm);
     if (!full) {
       const ahead = addDays(today, 14);
-      st.upcoming = (await pb.collection("planner_tasks").getFullList({ filter: `assignee = "${user.id}" && end_date >= "${today} 00:00:00.000Z" && start_date <= "${ahead} 23:59:59.999Z"`, sort: "start_date" })).map(norm);
+      st.upcoming = (await pb.collection("ajas_tasks").getFullList({ filter: `assignee = "${user.id}" && end_date >= "${today} 00:00:00.000Z" && start_date <= "${ahead} 23:59:59.999Z"`, sort: "start_date" })).map(norm);
     }
   }
   const norm = (r) => ({ id: r.id, assignee: r.assignee, title: r.title, category: r.category, start: dbDate(r.start_date), end: dbDate(r.end_date), note: r.note || "" });
@@ -55,7 +55,7 @@ export async function mount(root) {
 
   async function ensureYear(year) {
     if (!full || st.years.some((y) => y.year === year)) return;
-    const r = await pb.collection("plan_years").create({ year });
+    const r = await pb.collection("ajas_plan_years").create({ year });
     st.years.push({ id: r.id, year, note: "" }); st.years.sort((a, b) => a.year - b.year);
   }
 
@@ -180,7 +180,7 @@ export async function mount(root) {
     m.$("#tStart")?.addEventListener("change", () => { if (m.$("#tEnd").value < m.$("#tStart").value) m.$("#tEnd").value = m.$("#tStart").value; });
     m.$("[data-del]")?.addEventListener("click", async () => {
       if (!(await confirmBox(`Delete “${t.title}” for ${nameOf(t.assignee)}?`, { okText: "Delete", danger: true }))) return;
-      try { await pb.collection("planner_tasks").delete(t.id); m.close(); toast("Deleted.", "ok"); reload(); } catch (e) { toast(errMsg(e), "err"); }
+      try { await pb.collection("ajas_tasks").delete(t.id); m.close(); toast("Deleted.", "ok"); reload(); } catch (e) { toast(errMsg(e), "err"); }
     });
     m.$("[data-save]")?.addEventListener("click", (ev) => busy(ev.currentTarget, async () => {
       const err = m.$("#tErr"); err.hidden = true;
@@ -190,8 +190,8 @@ export async function mount(root) {
       if (problem) { err.textContent = problem; err.hidden = false; return; }
       try {
         await ensureYear(+m.$("#tStart").value.slice(0, 4));
-        if (editing) await pb.collection("planner_tasks").update(t.id, { ...data, assignee: people[0] });
-        else for (const p of people) await pb.collection("planner_tasks").create({ ...data, assignee: p, created_by: user.id });
+        if (editing) await pb.collection("ajas_tasks").update(t.id, { ...data, assignee: people[0] });
+        else for (const p of people) await pb.collection("ajas_tasks").create({ ...data, assignee: p, created_by: user.id });
         m.close(); toast("Saved.", "ok"); reload();
       } catch (e) { err.textContent = errMsg(e); err.hidden = false; }
     }));
@@ -222,9 +222,9 @@ export async function mount(root) {
       if (m.$("#dyc").value.trim() !== String(st.year)) { toast("The year you typed does not match.", "err"); return; }
       try {
         const { pool } = await import("../util.js");
-        const all = await pb.collection("planner_tasks").getFullList({ filter: `start_date >= "${st.year}-01-01 00:00:00.000Z" && start_date <= "${st.year}-12-31 23:59:59.999Z"`, fields: "id" });
-        await pool(all, 8, (r) => pb.collection("planner_tasks").delete(r.id));
-        const y = yearInfo(); if (y) await pb.collection("plan_years").delete(y.id);
+        const all = await pb.collection("ajas_tasks").getFullList({ filter: `start_date >= "${st.year}-01-01 00:00:00.000Z" && start_date <= "${st.year}-12-31 23:59:59.999Z"`, fields: "id" });
+        await pool(all, 8, (r) => pb.collection("ajas_tasks").delete(r.id));
+        const y = yearInfo(); if (y) await pb.collection("ajas_plan_years").delete(y.id);
         st.years = st.years.filter((x) => x.year !== st.year); m.close(); toast(`${st.year} plan deleted.`, "ok"); await reload();
       } catch (e) { toast(errMsg(e), "err"); }
     });
@@ -271,9 +271,9 @@ export async function mount(root) {
 
   // live updates: when somebody changes the plan, everyone's screen refreshes
   let timer; const live = () => { clearTimeout(timer); timer = setTimeout(() => loadTasks().then(draw).catch(() => {}), 400); };
-  pb.collection("planner_tasks").subscribe("*", live).catch(() => {});
+  pb.collection("ajas_tasks").subscribe("*", live).catch(() => {});
 
   root.innerHTML = `<div class="spinner"></div>`;
   await loadStatic(); await loadTasks(); draw();
-  return () => { clearTimeout(timer); pb.collection("planner_tasks").unsubscribe("*").catch(() => {}); };
+  return () => { clearTimeout(timer); pb.collection("ajas_tasks").unsubscribe("*").catch(() => {}); };
 }
