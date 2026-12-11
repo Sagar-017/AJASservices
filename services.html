@@ -1,189 +1,720 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services | AJAS Services</title>
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-</head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services and Audit Lectures | AJAS Services</title>
+<meta name="description" content="HACCP, ISO 9001, ISO 22000, BRC, FSSC 22000, Global GAP, ISO 17025, internal audits, lab and sanitation support, plus free upcoming audit lectures.">
+<meta name="theme-color" content="#0e85ce">
+<link rel="canonical" href="https://ajasservices.com/services.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AJAS Services">
+<meta property="og:title" content="Services and Audit Lectures | AJAS Services">
+<meta property="og:description" content="HACCP, ISO 9001, ISO 22000, BRC, FSSC 22000, Global GAP, ISO 17025, internal audits, lab and sanitation support, plus free upcoming audit lectures.">
+<meta property="og:url" content="https://ajasservices.com/services.html">
+<meta property="og:image" content="https://ajasservices.com/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/brand/ajas-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="preload" href="assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/common.css">
+<style>
+  
+  :root{
+    --radius: 14px;
+    --background:#ffffff;
+    --card:#ffffff;
+    --foreground:#232323;
+    --muted-foreground:#8e8e8e;
+    --primary:#0e85ce;
+    --primary-2:#27edff;
+    --primary-foreground:#ffffff;
+    --accent-soft:#f1faff;
+    --secondary:#85bb25;
+    --secondary-2:#b9ee5a;
+    --navy:#0f1828;
+    --navy-foreground:#f3f4f6;
+    --border:#e4e7eb;
+    --ring:#0e85ce;
+    color-scheme: light;
+  }
+  
+  :root[data-theme="dark"]{
+    --background:#0b1420; --card:#101b26; --foreground:#e8ecef; --muted-foreground:#93a1ab;
+    --primary:#49b2e6; --primary-2:#27edff; --primary-foreground:#071019;
+    --accent-soft:#102636; --secondary:#8bd13a; --secondary-2:#4caf50;
+    --navy:#0f1828; --navy-foreground:#f3f4f6; --border:#1f2c38; --ring:#49b2e6;
+    color-scheme: dark;
+  }
 
+  *{ box-sizing:border-box; }
+  html,body{ background:var(--background); overflow-x:hidden; margin:0; }
+  body{
+    color:var(--foreground); font-family:"Figtree",system-ui,-apple-system,sans-serif; font-size:15px;
+    padding-left:max(48px, env(safe-area-inset-left,0px));
+    padding-right:max(48px, env(safe-area-inset-right,0px));
+  }
+  a{ color:inherit; }
+  .max{ max-width:1180px; margin:0 auto; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-size:.86rem; font-weight:500; border-radius:calc(var(--radius) - 6px);
+    padding:11px 18px; border:1px solid transparent; cursor:pointer; white-space:nowrap;
+    transition:background-color .15s ease, border-color .15s ease, opacity .15s ease;
+  }
+  .btn:focus-visible{ outline:2px solid var(--ring); outline-offset:2px; }
+  .btn-gradient{
+    color:var(--primary-foreground); border:none;
+    background:linear-gradient(115deg, var(--primary) 12%, var(--primary-2) 88%);
+    box-shadow:0 10px 24px -10px rgba(14,133,206,.5);
+  }
+  .btn-gradient svg{ width:14px; height:14px; }
+  .btn svg{ width:14px; height:14px; flex:none; }
+
+  .site-header{
+    position:absolute; top:0; left:0; right:0; z-index:10; background:transparent;
+    border-bottom:none;
+  }
+  .site-header-inner{
+    max-width:1180px; margin:0 auto; padding-block:14px;
+    padding-left:max(48px, env(safe-area-inset-left,0px)); padding-right:max(48px, env(safe-area-inset-right,0px));
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .wordmark{ display:flex; align-items:center; gap:7px; font-weight:600; font-size:.92rem; white-space:nowrap; color:#fff; }
+  .wordmark .mark{ width:8px; height:8px; border-radius:3px; background:var(--primary-2); flex:none; }
+  .wordmark .co{ font-weight:500; color:rgba(255,255,255,.72); }
+  nav.links{ display:none; align-items:center; gap:1px; }
+  @media (min-width:860px){ nav.links{ display:flex; } }
+  nav.links a{
+    position:relative; display:flex; align-items:center; gap:5px; text-decoration:none; color:rgba(255,255,255,.82);
+    font-size:.82rem; font-weight:500; padding:7px 12px; border-radius:9px; white-space:nowrap;
+  }
+  nav.links a.active{ font-weight:600; color:#fff; }
+  nav.links a.active::after{
+    content:""; position:absolute; left:50%; bottom:0px; transform:translateX(-50%);
+    width:18px; height:3px; border-radius:99px; background:var(--primary-2);
+  }
+  .nav-login{
+    display:none; text-decoration:none; color:rgba(255,255,255,.82); font-size:.82rem; font-weight:500;
+    padding:7px 14px; border-radius:9px; white-space:nowrap; transition:color .15s ease;
+  }
+  @media (min-width:860px){ .nav-login{ display:flex; align-items:center; } }
+  .nav-login:hover{ color:#fff; }
+  .btn-nav-cta{ padding:9px 24px; font-size:.82rem; font-weight:700; }
+  .btn-nav-cta .short{ display:none; }
+  @media (max-width:560px){
+    .btn-nav-cta{ padding:8px 14px; }
+    .btn-nav-cta .full{ display:none; }
+    .btn-nav-cta .short{ display:inline; }
+  }
+  @media (max-width:640px){
+    body, .site-header-inner, .page-intro-inner{
+      padding-left:max(18px, env(safe-area-inset-left,0px));
+      padding-right:max(18px, env(safe-area-inset-right,0px));
+    }
+  }
+
+  .page-intro{ padding-block:40px 16px; }
+  .intro-panel{
+    position:relative; overflow:hidden; isolation:isolate; border-radius:28px;
+    background:linear-gradient(135deg, var(--accent-soft) 0%, #ffffff 62%);
+    border:1px solid var(--border); padding:60px 52px 44px;
+  }
+  .intro-blob{ position:absolute; border-radius:50%; filter:blur(64px); z-index:-1; }
+  .intro-blob-1{ width:360px; height:360px; background:var(--primary); opacity:.14; top:-130px; right:-90px; }
+  .intro-blob-2{ width:280px; height:280px; background:var(--secondary); opacity:.16; bottom:-110px; left:-70px; }
+  .intro-kicker{
+    display:inline-flex; align-items:center; gap:8px; font-size:.78rem; font-weight:600; color:var(--primary);
+    background:#fff; border:1px solid var(--border); border-radius:999px; padding:8px 18px; margin-bottom:22px;
+    box-shadow:0 10px 24px -16px rgba(14,133,206,.35);
+  }
+  .intro-kicker svg{ width:14px; height:14px; }
+  .intro-content h1{
+    font-size:clamp(2rem,4.4vw,3.1rem); line-height:1.06; font-weight:700; letter-spacing:-.03em; max-width:19ch; color:#1c2128;
+  }
+  .intro-content p{ color:var(--muted-foreground); font-size:1.02rem; line-height:1.65; margin-top:18px; max-width:54ch; }
+  .intro-cta-row{ display:flex; flex-wrap:wrap; align-items:center; gap:22px; margin-top:30px; }
+  .intro-link{ display:inline-flex; align-items:center; gap:7px; font-size:.86rem; font-weight:600; color:var(--primary); text-decoration:none; }
+  .intro-link svg{ width:14px; height:14px; transition:transform .3s ease; }
+  .intro-link:hover svg{ transform:translateX(4px); }
+  .intro-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; padding-top:32px; border-top:1px solid var(--border); }
+  .intro-stat .is-num{ font-size:clamp(1.7rem,3.2vw,2.3rem); font-weight:700; color:var(--primary); letter-spacing:-.02em; }
+  .intro-stat .is-label{ font-size:.76rem; color:var(--muted-foreground); margin-top:6px; text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+  @media (max-width:700px){
+    .intro-panel{ padding:40px 24px 32px; border-radius:22px; }
+    .intro-stats{ grid-template-columns:1fr 1fr; gap:22px; }
+  }
+  @media (max-width:460px){
+    .intro-stats{ grid-template-columns:1fr; }
+  }
+
+  .section{ padding-block:64px; }
+  .section-head{ max-width:62ch; margin-bottom:40px; }
+  .eyebrow{ font-size:.72rem; letter-spacing:.1em; color:var(--primary); font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:10px; text-transform:uppercase; }
+  .eyebrow .ln{ width:28px; height:1px; background:var(--primary); display:inline-block; }
+  .section-head h2{ font-size:clamp(1.5rem,3vw,2rem); line-height:1.2; font-weight:600; }
+  .section-sub{ color:var(--muted-foreground); font-size:.95rem; line-height:1.6; margin-top:12px; max-width:60ch; }
+
+  .svc-grid{ display:grid; grid-template-columns:1fr; gap:18px; }
+  @media (min-width:640px){ .svc-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:980px){ .svc-grid{ grid-template-columns:repeat(3,1fr); } }
+  .svc-card{
+    position:relative; overflow:hidden; background:var(--card); border:1px solid var(--border);
+    border-radius:var(--radius); padding:28px 26px; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .svc-card::before{
+    content:""; position:absolute; inset:0 0 auto 0; height:3px; transform:scaleX(0); transform-origin:left;
+    background:linear-gradient(115deg, var(--primary) 12%, var(--primary-2) 88%); transition:transform .4s ease;
+  }
+  .svc-card:hover{ transform:translateY(-5px); border-color:transparent; box-shadow:0 26px 48px -28px rgba(15,24,40,.3); }
+  .svc-card:hover::before{ transform:scaleX(1); }
+  .svc-icon{
+    width:48px; height:48px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+    background:var(--accent-soft); color:var(--primary); margin-bottom:18px;
+    transition:background .3s ease, color .3s ease;
+  }
+  .svc-icon svg{ width:23px; height:23px; }
+  .svc-card:hover .svc-icon{
+    background:linear-gradient(115deg, var(--primary) 12%, var(--primary-2) 88%); color:#fff;
+  }
+  .svc-card h3{ font-size:1.04rem; font-weight:600; margin:0 0 8px; }
+  .svc-card p{ font-size:.87rem; line-height:1.6; color:var(--muted-foreground); margin:0 0 18px; }
+  .svc-link{
+    display:inline-flex; align-items:center; gap:7px; font-size:.82rem; font-weight:600;
+    color:var(--primary); text-decoration:none;
+  }
+  .svc-link svg{ width:14px; height:14px; transition:transform .3s ease; }
+  .svc-card:hover .svc-link svg{ transform:translateX(4px); }
+
+  .lecture-scroller{
+    position:relative; overflow:hidden;
+    left:50%; right:50%; width:100vw; margin-left:-50vw; margin-right:-50vw;
+  }
+  .lecture-scroller:not(.looping){ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .lecture-scroller.looping{
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+    mask-image:linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+  }
+  .lecture-track{
+    display:flex; gap:18px; width:max-content;
+    padding:20px max(48px, env(safe-area-inset-left,0px)) 28px;
+  }
+  .lecture-scroller.looping .lecture-track{ animation:lecture-marquee 34s linear infinite; }
+  .lecture-scroller.looping:hover .lecture-track{ animation-play-state:paused; }
+  @keyframes lecture-marquee{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  .lecture-card{
+    flex:none; width:272px; display:flex; flex-direction:column; gap:10px;
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px 20px 18px; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    text-decoration:none; color:inherit;
+  }
+  .lecture-card:hover{ transform:translateY(-4px); border-color:#e8ebee; box-shadow:0 22px 40px -24px rgba(15,24,40,.28); }
+  .lecture-top{ display:flex; align-items:center; justify-content:space-between; }
+  .lecture-date{
+    flex:none; width:44px; height:44px; border-radius:12px;
+    background:var(--secondary); color:#fff;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+  }
+  .lecture-date .ld-day{ font-size:1rem; font-weight:700; }
+  .lecture-date .ld-mon{ font-size:.5rem; letter-spacing:.06em; margin-top:2px; text-transform:uppercase; }
+  .lecture-chip{
+    flex:none; display:inline-flex; align-items:center; padding:6px 13px; border-radius:999px;
+    background:#f1f3f5; color:#8a929c; font-size:.72rem; font-weight:600; letter-spacing:.01em;
+    transition:background-color .3s ease, color .3s ease;
+  }
+  .lecture-card:hover .lecture-chip{ background:var(--accent-soft); color:var(--primary); }
+  .lecture-body h3{ font-size:.95rem; font-weight:600; margin:0 0 4px; line-height:1.3; }
+  .lecture-body p{ font-size:.82rem; color:var(--muted-foreground); line-height:1.45; margin:0; }
+  @media (max-width:640px){
+    .lecture-track{ padding:20px max(18px, env(safe-area-inset-left,0px)) 28px; }
+    .lecture-card{ width:230px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .svc-card{ transition:background-color .2s ease, border-color .2s ease; }
+    .svc-card:hover{ transform:none; box-shadow:none; }
+    .lecture-chip{ transition:none; }
+    .lecture-scroller.looping .lecture-track{ animation:none; }
+    .svc-card::before{ transition:none; }
+    .svc-link svg{ transition:none; }
+    .svc-card:hover .svc-link svg{ transform:none; }
+  }
+
+  .lec-modal-overlay{
+    position:fixed; inset:0; background:rgba(15,24,40,.55); z-index:999;
+    display:none; align-items:center; justify-content:center; padding:24px;
+  }
+  .lec-modal-overlay.open{ display:flex; }
+  .lec-modal{
+    position:relative; background:#fff; border-radius:18px; max-width:440px; width:100%;
+    padding:34px 28px 28px; box-shadow:0 40px 80px -30px rgba(15,24,40,.45);
+    max-height:90vh; overflow-y:auto;
+  }
+  .lec-modal-close{
+    position:absolute; top:14px; right:14px; width:32px; height:32px; border:none; background:none;
+    font-size:22px; line-height:1; color:var(--muted-foreground); cursor:pointer; border-radius:8px;
+    display:flex; align-items:center; justify-content:center; transition:background-color .2s ease, color .2s ease;
+  }
+  .lec-modal-close:hover{ background:var(--accent-soft); color:var(--primary); }
+  .lec-modal-body h3{ font-size:1.2rem; font-weight:700; margin:0 0 20px; color:#1c2128; line-height:1.35; padding-right:22px; }
+  .lec-modal-meta{ display:flex; flex-direction:column; gap:7px; margin-bottom:26px; font-size:.9rem; color:#1c2128; }
+  .lec-modal-meta strong{ font-weight:600; }
+  .lec-modal-form{ display:flex; flex-direction:column; gap:18px; }
+  .lec-modal-form label{ display:flex; flex-direction:column; gap:8px; font-size:.86rem; font-weight:600; color:#1c2128; }
+  .lec-modal-form input{
+    font:inherit; padding:11px 14px; border:1px solid var(--border); border-radius:10px; outline:none;
+    color:#1c2128; transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .lec-modal-form input:focus{ border-color:var(--primary); box-shadow:0 0 0 3px rgba(14,133,206,.15); }
+  .lec-modal-submit{ margin-top:4px; width:100%; justify-content:center; border:none; cursor:pointer; }
+  .lec-modal-confirm{ text-align:center; padding:10px 0 2px; }
+  .lec-modal-confirm .lcm-icon{
+    width:56px; height:56px; border-radius:50%; background:var(--accent-soft); color:var(--primary);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+  }
+  .lec-modal-confirm .lcm-icon svg{ width:26px; height:26px; }
+  .lec-modal-confirm h3{ padding-right:0; }
+  .lec-modal-confirm p{ color:var(--muted-foreground); font-size:.9rem; line-height:1.6; margin:0 0 24px; }
+  @media (prefers-reduced-motion:reduce){
+    .lec-modal-close{ transition:none; }
+  }
+
+  .site-footer{
+    background:#0f1828; color:#fff; padding-block:56px 26px;
+    position:relative; left:50%; right:50%; width:100vw; margin-left:-50vw; margin-right:-50vw;
+  }
+  .site-footer .max{
+    display:flex; flex-direction:column; gap:36px;
+    padding-left:max(48px, env(safe-area-inset-left,0px)); padding-right:max(48px, env(safe-area-inset-right,0px));
+  }
+  .foot-top{ display:grid; grid-template-columns:1fr; gap:36px; }
+  @media (min-width:860px){ .foot-top{ grid-template-columns:1.3fr .8fr .8fr .8fr; gap:28px; } }
+  .foot-brand .wordmark{ color:#fff; font-size:1.3rem; margin-bottom:16px; }
+  .foot-brand .wordmark .mark{ background:var(--secondary); }
+  .foot-brand .wordmark .co{ color:rgba(255,255,255,.65); }
+  .foot-contact{ display:flex; flex-direction:column; gap:18px; margin-top:22px; }
+  .foot-contact-row{ display:flex; align-items:flex-start; gap:14px; font-size:1rem; color:#99a4b1; line-height:1.4; }
+  .foot-contact-row .fc-icon{ width:26px; height:26px; flex:none; display:flex; align-items:center; justify-content:center; color:var(--secondary); }
+  .foot-contact-row .fc-icon svg{ width:24px; height:24px; }
+  .foot-social{ display:flex; gap:11px; margin-top:22px; }
+  .foot-social a{
+    width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.05); display:flex; align-items:center; justify-content:center;
+    color:#fff; transition:background .25s ease, transform .25s ease;
+  }
+  .foot-social a:hover{ background:var(--secondary); transform:translateY(-2px); }
+  .foot-social svg{ width:17px; height:17px; }
+  .foot-col h4{ font-size:1.05rem; color:#fff; margin:0 0 16px; font-weight:700; }
+  .foot-list{ list-style:disc; padding-left:19px; margin:0; }
+  .foot-list li{ margin-bottom:11px; }
+  .foot-list a{ font-size:.9rem; color:#d1d5dc; text-decoration:none; transition:color .2s ease; }
+  .foot-list a:hover{ color:#fff; }
+  .foot-viewall{ display:inline-block; margin-top:4px; font-size:.86rem; color:var(--secondary); text-decoration:underline; font-weight:600; }
+  .foot-bottom{
+    padding-top:22px; border-top:1px solid rgba(255,255,255,.1); display:flex; flex-wrap:wrap; gap:12px;
+    justify-content:space-between; font-size:.78rem; color:#687281;
+  }
+  .foot-bottom a{ color:rgba(255,255,255,.5); text-decoration:none; margin-left:16px; }
+  .foot-bottom a:hover{ color:#fff; }
+
+  .svc-head-row{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:40px; }
+  .svc-head-row .section-head{ margin-bottom:0; }
+  .btn-pill-cta{
+    display:inline-flex; align-items:center; flex:none; text-decoration:none;
+    background:linear-gradient(100deg, #ffffff 0%, var(--accent-soft) 58%, #d7ecfa 100%);
+    border:1px solid rgba(14,133,206,.18); border-radius:999px; padding:5px 5px 5px 22px;
+    font-size:.9rem; font-weight:700; color:#122033;
+    transition:box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+  }
+  .btn-pill-cta:hover{ box-shadow:0 18px 34px -16px rgba(14,133,206,.35); transform:translateY(-2px); border-color:transparent; }
+  .btn-pill-cta .pill-arrow{
+    width:38px; height:38px; border-radius:50%; margin-left:16px; flex:none; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(115deg, var(--primary) 12%, var(--primary-2) 88%); color:#fff;
+    transition:transform .3s ease;
+  }
+  .btn-pill-cta .pill-arrow svg{ width:16px; height:16px; transition:transform .3s ease; }
+  .btn-pill-cta:hover .pill-arrow{ transform:rotate(-4deg); }
+  .btn-pill-cta:hover .pill-arrow svg{ transform:translateX(3px); }
+
+  .process-grid{ display:grid; grid-template-columns:1fr; gap:22px; }
+  @media (min-width:860px){ .process-grid{ grid-template-columns:repeat(3,1fr); } }
+  .process-step{ position:relative; padding:28px 24px 26px; border:1px solid var(--border); border-radius:16px; background:var(--card); }
+  .process-step .ps-num{ font-size:2rem; font-weight:800; -webkit-text-stroke:1.4px var(--primary); color:transparent; line-height:1; margin-bottom:14px; }
+  .process-step .ps-tag{ font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--primary); font-weight:700; margin-bottom:8px; }
+  .process-step h4{ font-size:1rem; font-weight:600; margin:0 0 8px; color:#1c2128; }
+  .process-step p{ font-size:.87rem; color:var(--muted-foreground); line-height:1.6; margin:0; }
+
+  .faq-list{ display:flex; flex-direction:column; gap:12px; }
+  .faq-item{ border-radius:20px; background:#fff; overflow:hidden; transition:background .3s ease, box-shadow .3s ease; }
+  .faq-item[open]{ background:#fff; border:1px solid var(--border); box-shadow:0 20px 40px -26px rgba(15,24,40,.3); }
+  .faq-item:not([open]){ background:#f3f4f6; }
+  .faq-item summary{
+    list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:22px 26px; font-weight:500; font-size:1rem; line-height:1.4; color:#1e2938;
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-chevron{
+    width:34px; height:34px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+    background:#99a4b1; color:#fff; transition:transform .3s ease, background .3s ease, color .3s ease;
+    transform:rotate(-90deg);
+  }
+  .faq-item[open] .faq-chevron{ transform:rotate(0deg); background:linear-gradient(117deg, var(--primary) 11.45%, var(--primary-2) 84.8%); }
+  .faq-chevron svg{ width:15px; height:15px; }
+  .faq-answer{ padding:0 26px 24px; color:#687281; line-height:1.6; font-size:.92rem; }
+
+  .tagline-band{
+    position:relative; left:50%; right:50%; width:100vw; margin-left:-50vw; margin-right:-50vw;
+    min-height:320px; display:flex; align-items:center; overflow:hidden;
+  }
+  .tagline-img{ position:absolute; inset:0; background-size:cover; background-position:center; }
+  .tagline-overlay{ position:absolute; inset:0; background:linear-gradient(120deg, rgba(10,22,38,.62) 0%, rgba(10,22,38,.28) 100%); }
+  .tagline-inner{ position:relative; z-index:1; padding-block:64px; }
+  .tagline-inner h2{ color:#fff; font-size:clamp(1.7rem,3.6vw,2.4rem); font-weight:600; line-height:1.25; max-width:17ch; margin:0; }
+
+  .cta-band{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:28px;
+    background:linear-gradient(135deg, var(--navy) 0%, #16233a 100%); border-radius:28px; padding:48px 52px;
+  }
+  .cta-band h2{ color:#fff; font-size:clamp(1.4rem,2.6vw,1.9rem); font-weight:600; margin:0 0 8px; max-width:20ch; }
+  .cta-band p{ color:rgba(255,255,255,.72); font-size:.92rem; max-width:42ch; margin:0; }
+  .cta-band-actions{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+  .cta-phone{ display:inline-flex; align-items:center; gap:8px; color:#fff; font-weight:600; font-size:.92rem; text-decoration:none; transition:color .2s ease; }
+  .cta-phone svg{ width:16px; height:16px; color:var(--secondary-2); flex:none; }
+  .cta-phone:hover{ color:var(--secondary-2); }
+  @media (max-width:760px){ .cta-band{ padding:36px 26px; } }
+
+  .c2-hero{
+    position:relative; left:50%; right:50%; width:100vw; margin-left:-50vw; margin-right:-50vw;
+    min-height:480px; display:flex; align-items:flex-end; overflow:hidden;
+  }
+  .c2-hero-img{ position:absolute; inset:0; background-size:cover; background-position:center 42%; }
+  .c2-hero-overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(10,22,38,.42) 0%, rgba(8,16,28,.8) 100%);
+  }
+  .c2-hero-inner{
+    position:relative; z-index:1; width:100%;
+    padding:112px max(48px, env(safe-area-inset-left,0px)) 70px;
+  }
+  .c2-badge{
+    display:inline-flex; align-items:center; gap:9px; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--secondary-2); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:7px 16px 7px 12px; margin-bottom:24px; backdrop-filter:blur(6px);
+  }
+  .c2-badge .dot{ width:7px; height:7px; border-radius:50%; background:var(--secondary-2); flex:none; }
+  .c2-hero-row{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:34px; }
+  .c2-hero-row h1{
+    font-size:clamp(1.6rem,3vw,2.15rem); line-height:1.2; font-weight:600; letter-spacing:-.01em; color:#fff; max-width:17ch; margin:0;
+  }
+  .c2-hero-sub{ color:rgba(255,255,255,.84); font-size:.95rem; line-height:1.65; max-width:30ch; margin:0 0 6px; }
+  @media (max-width:860px){ .c2-hero-sub{ max-width:none; } }
+  @media (max-width:640px){ .c2-hero-inner{ padding:92px max(18px, env(safe-area-inset-left,0px)) 52px; } .c2-hero{ min-height:420px; } }
+  .c2-hero-curve{
+    position:relative; z-index:2; left:50%; right:50%; width:100vw; margin-left:-50vw; margin-right:-50vw;
+    height:40px; margin-top:-40px; background:var(--background); border-radius:28px 28px 0 0;
+  }
+
+  .svc-photo-grid{ display:grid; grid-template-columns:1fr; gap:22px; }
+  @media (min-width:640px){ .svc-photo-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:980px){ .svc-photo-grid{ grid-template-columns:repeat(3,1fr); } }
+  .svc-card-photo{
+    background:linear-gradient(165deg, #fcfef9 0%, #f8fbf0 100%); border:1px solid rgba(133,187,37,.1);
+    border-radius:18px; padding:14px 14px 22px; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .svc-card-photo:hover{ transform:translateY(-4px); border-color:rgba(133,187,37,.22); box-shadow:0 24px 44px -24px rgba(133,187,37,.35); }
+  .svc-photo{ aspect-ratio:4/3; border-radius:12px; overflow:hidden; background-size:cover; background-position:center; margin-bottom:18px; }
+  .svc-card-photo h3{ font-size:1.02rem; font-weight:600; margin:0 10px 8px; color:#1c2128; }
+  .svc-card-photo p{ font-size:.86rem; line-height:1.6; color:var(--muted-foreground); margin:0 10px 16px; }
+  .svc-card-photo .svc-link{ margin:0 10px; }
+
+  .svc-photo-tile{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(165deg, #eef5fb 0%, #e3eef8 100%);
+  }
+  .svc-photo-tile.ph-green{ background:linear-gradient(165deg, #f4fbe9 0%, #eef8dc 100%); }
+  .svc-photo-tile svg{ width:32px; height:32px; color:var(--primary); opacity:.45; }
+  .svc-photo-tile.ph-green svg{ color:var(--secondary); }
+  .ph-label{
+    position:absolute; left:10px; bottom:10px; font-size:.66rem; font-weight:600; color:var(--muted-foreground);
+    background:rgba(255,255,255,.8); padding:3px 9px; border-radius:999px;
+  }
+
+  .c2-process-band{
+    position:relative; left:50%; right:50%; width:100vw; margin-left:-50vw; margin-right:-50vw;
+    background:linear-gradient(180deg, #f4fbe9 0%, #eef8dc 100%); padding-block:72px;
+  }
+  .c2-process-band .max{
+    padding-left:max(48px, env(safe-area-inset-left,0px)); padding-right:max(48px, env(safe-area-inset-right,0px));
+  }
+  .process-grid-v2{ display:grid; grid-template-columns:1fr; gap:36px; margin-top:12px; }
+  @media (min-width:860px){ .process-grid-v2{ grid-template-columns:repeat(3,1fr); gap:30px; } }
+  .process-step-v2{ position:relative; }
+  .ps-head-row{ position:relative; height:60px; margin-bottom:16px; }
+  .ps-num-faint{
+    font-size:4rem; font-weight:800; color:rgba(15,24,40,.1); line-height:1; position:absolute; left:0; top:-4px; user-select:none;
+  }
+  .ps-icon-tile{
+    position:absolute; right:0; top:2px; width:44px; height:44px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center; color:#fff;
+  }
+  .ps-icon-tile svg{ width:20px; height:20px; }
+  .ps-icon-tile.ps-blue{ background:var(--primary); }
+  .ps-icon-tile.ps-green{ background:var(--secondary); }
+  .process-photo-v2{ aspect-ratio:4/3; border-radius:16px; overflow:hidden; background-size:cover; background-position:center; margin-bottom:18px; box-shadow:0 20px 40px -26px rgba(15,24,40,.3); }
+  .process-step-v2 h4{ font-size:1.02rem; font-weight:600; margin:0 0 8px; color:#1c2128; }
+  .process-step-v2 p{ font-size:.87rem; color:var(--muted-foreground); line-height:1.6; margin:0 0 20px; }
+  .step-timeline .st-label{ font-size:.76rem; color:var(--muted-foreground); font-weight:600; margin-bottom:8px; }
+  .step-timeline .st-bar{ position:relative; height:1px; background:var(--border); }
+  .step-timeline .st-bar::before{ content:""; position:absolute; left:0; top:-5px; width:2px; height:11px; border-radius:2px; }
+  .process-step-v2.ps-blue-mark .st-bar::before{ background:var(--primary); }
+  .process-step-v2.ps-green-mark .st-bar::before{ background:var(--secondary); }
+</style>
+</head>
 <body>
-  <!-- Top Certification Ribbon -->
-  <div class="certification-ribbon">
-    <div class="container">
-      <div class="ribbon-links">
-        <a href="#" class="ribbon-link">ISO 9001:2015</a>
-        <a href="#" class="ribbon-link">ISO 14001:2015</a>
-        <a href="#" class="ribbon-link">ISO 45001:2018</a>
-        <a href="#" class="ribbon-link">HACCP</a>
-        <a href="#" class="ribbon-link">FSSC 22000</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="hdr-pill">
+    <a class="wordmark" href="index.html" aria-label="AJAS Services home"><img class="logo logo-on-photo" src="assets/brand/ajas-logo-white.svg" alt="AJAS Services" width="464" height="93"><img class="logo logo-on-light" src="assets/brand/ajas-logo.svg" alt="AJAS Services" width="464" height="93"></a>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html" class="active" aria-current="page">Services</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:4px;">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="login.html" class="nav-login">Login</a>
+      <a href="contact.html" class="btn btn-gradient btn-nav-cta"><span class="full">Contact Us</span><span class="short">Contact Us</span></a>
+    </div>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Menu" hidden><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html" aria-current="page">Services</a><a href="contact.html">Contact</a><hr><a href="login.html">Login</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="c2-hero">
+  <div class="c2-hero-img" style="background-image:url('assets/img/hero-services.jpg')"></div>
+  <div class="c2-hero-overlay"></div>
+  <div class="max c2-hero-inner">
+    <span class="c2-badge"><span class="dot"></span>Our Services</span>
+    <div class="c2-hero-row">
+      <h1>Certification Support For Every Kind Of Plant.</h1>
+      <p class="c2-hero-sub">From a single gap assessment to a full certification, our auditors handle it all — with clear scope and a clean process.</p>
+    </div>
+  </div>
+</section>
+<div class="c2-hero-curve"></div>
+
+<section class="section" id="lectures">
+  <div class="max">
+    <div class="section-head">
+      <div class="eyebrow"><span class="ln"></span>LEARN WITH US</div>
+      <h2>Upcoming audit lectures</h2>
+      <p class="section-sub">Free, hour-long sessions on the standards and audit practices that come up most with our clients — open to anyone preparing for certification.</p>
+    </div>
+    <div class="lecture-scroller">
+      <div class="lecture-track">
+        <a class="lecture-card" href="#lectures" data-lec-title="HACCP Recertification: What Auditors Check First" data-lec-date="12 December 2026" data-lec-time="11:00 AM" data-lec-lastreg="10 December 2026">
+          <div class="lecture-top">
+            <div class="lecture-date"><span class="ld-day">12</span><span class="ld-mon">Dec</span></div>
+            <span class="lecture-chip">Register</span>
+          </div>
+          <div class="lecture-body">
+            <h3>HACCP Recertification: What Auditors Check First</h3>
+            <p>A practical walkthrough of the gaps that trip up plants most often at their HACCP renewal audit.</p>
+          </div>
+        </a>
+        <a class="lecture-card" href="#lectures" data-lec-title="FSSC 22000 v6 — What's Changed for Exporters" data-lec-date="18 December 2026" data-lec-time="11:00 AM" data-lec-lastreg="16 December 2026">
+          <div class="lecture-top">
+            <div class="lecture-date"><span class="ld-day">18</span><span class="ld-mon">Dec</span></div>
+            <span class="lecture-chip">Register</span>
+          </div>
+          <div class="lecture-body">
+            <h3>FSSC 22000 v6 — What's Changed for Exporters</h3>
+            <p>What the latest FSSC revision means for your documentation and your next surveillance audit.</p>
+          </div>
+        </a>
+        <a class="lecture-card" href="#lectures" data-lec-title="Lab Validation &amp; Sanitation Program Design" data-lec-date="08 January 2027" data-lec-time="11:00 AM" data-lec-lastreg="06 January 2027">
+          <div class="lecture-top">
+            <div class="lecture-date"><span class="ld-day">08</span><span class="ld-mon">Jan</span></div>
+            <span class="lecture-chip">Register</span>
+          </div>
+          <div class="lecture-body">
+            <h3>Lab Validation &amp; Sanitation Program Design</h3>
+            <p>Building a sanitation validation program that holds up on the audit floor, not just on paper.</p>
+          </div>
+        </a>
+        <a class="lecture-card" href="#lectures" data-lec-title="BRC vs ISO 22000 — Choosing the Right Standard First" data-lec-date="22 January 2027" data-lec-time="11:00 AM" data-lec-lastreg="20 January 2027">
+          <div class="lecture-top">
+            <div class="lecture-date"><span class="ld-day">22</span><span class="ld-mon">Jan</span></div>
+            <span class="lecture-chip">Register</span>
+          </div>
+          <div class="lecture-body">
+            <h3>BRC vs ISO 22000 — Choosing the Right Standard First</h3>
+            <p>A side-by-side look at both standards to help first-time exporters pick the right starting point.</p>
+          </div>
+        </a>
       </div>
     </div>
   </div>
-  <header class="header">
-    <div class="container">
-      <nav class="navbar">
-        <div class="navbar-brand">
-          <h1 class="logo">AJAS Services</h1>
-        </div>
-        <button class="navbar-toggle" aria-label="Toggle navigation">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <ul class="navbar-menu">
-          <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="objective.html" class="nav-link">Objective</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="services.html" class="nav-link active">Services</a></li>
-          <li><a href="contact.html" class="nav-link">Contact Us</a></li>
-          <li><a href="login.html" class="nav-link">Login</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main>
-    <div class="services-section">
-      <div class="container services-page">
-        <h2 class="section-title section-title-left">Services</h2>
-        <div class="services-intro">
-          <p>Consultancy services for all the Quality Management Systems, Food Safety Management Systems, and designing
-            client specific standards.</p>
-          <p>We believe Quality Management System is a key management practice to bring together on-going involvement
-            across organization boundaries, benefits realization, organization change, planning, coordination and
-            integration, but requires a focused Program Manager.</p>
-        </div>
-        <div class="services-audit-grid">
-          <div class="services-col">
-            <div class="services-card-box">
-              <ul class="services-list">
-                <li>HACCP certification</li>
-                <li>BRC FOOD certification</li>
-                <li>Internal Auditing</li>
-                <li>BRC Packaging certification</li>
-                <li>ISO 22000 certification</li>
-                <li>FSSC certification</li>
-                <li>ISO 9001 certification</li>
-                <li>Global Gap certification</li>
-                <li>Laboratory Support</li>
-                <li>Cleaning and sanitation solution</li>
-                <li>IT solutions</li>
-                <li>ISO 17025</li>
-                <li>Validation verification services</li>
-              </ul>
-            </div>
-          </div>
-          <div class="audit-col">
-            <div class="audit-lectures-card-box">
-              <div class="news-header">Upcoming Audit Lectures</div>
-              <div class="news-items-wrapper audit-lectures-items-wrapper">
-                <div class="news-items audit-lectures-items">
-                  <div class="news-item audit-lecture-item">
-                    <div class="date-tile">20 Jul 2024</div>
-                    <div class="news-title">Seminar on Facility Management Best Practices</div>
-                    <div class="news-desc">Learn the latest strategies for efficient facility management.<br><span
-                        class="audit-meta">Last Registration: 18 July 2024, 10:00 AM</span></div>
-                    <button class="register-btn" data-service="Seminar on Facility Management Best Practices"
-                      data-date="20 July 2024" data-time="10:00 AM" data-lastdate="18 July 2024, 10:00 AM">Register
-                      Now</button>
-                  </div>
-                  <div class="news-item audit-lecture-item">
-                    <div class="date-tile">25 Jul 2024</div>
-                    <div class="news-title">Cleaning and Hygiene Standards in the Workplace</div>
-                    <div class="news-desc">Understand the importance of maintaining high hygiene standards.<br><span
-                        class="audit-meta">Last Registration: 22 July 2024, 2:00 PM</span></div>
-                    <button class="register-btn" data-service="Cleaning and Hygiene Standards in the Workplace"
-                      data-date="25 July 2024" data-time="2:00 PM" data-lastdate="22 July 2024, 2:00 PM">Register
-                      Now</button>
-                  </div>
-                  <div class="news-item audit-lecture-item">
-                    <div class="date-tile">30 Jul 2024</div>
-                    <div class="news-title">Energy Efficiency in Building Operations</div>
-                    <div class="news-desc">Discover ways to reduce energy consumption in your facilities.<br><span
-                        class="audit-meta">Last Registration: 28 July 2024, 11:00 AM</span></div>
-                    <button class="register-btn" data-service="Energy Efficiency in Building Operations"
-                      data-date="30 July 2024" data-time="11:00 AM" data-lastdate="28 July 2024, 11:00 AM">Register
-                      Now</button>
-                  </div>
-                  <div class="news-item audit-lecture-item">
-                    <div class="date-tile">2 Aug 2024</div>
-                    <div class="news-title">Safety and Security Protocols for Facilities</div>
-                    <div class="news-desc">Ensure the safety and security of your premises with effective
-                      protocols.<br><span class="audit-meta">Last Registration: 31 July 2024, 3:00 PM</span></div>
-                    <button class="register-btn" data-service="Safety and Security Protocols for Facilities"
-                      data-date="2 August 2024" data-time="3:00 PM" data-lastdate="31 July 2024, 3:00 PM">Register
-                      Now</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Registration Modal -->
-    <div id="registrationModal" class="modal">
-      <div class="modal-content">
-        <span class="close-modal" id="closeModal">&times;</span>
-        <h3 class="modal-title" id="modalServiceTitle">Register for Service</h3>
-        <div id="modalDetails" class="modal-details" style="margin-bottom:1rem;display:none;"></div>
-        <form id="registrationForm">
-          <input type="hidden" id="modalServiceName" name="service">
-          <div class="form-group">
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" name="fullName" required>
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" required>
-          </div>
-          <div class="form-group">
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone" required>
-          </div>
-          <button type="submit" class="submit-btn">Submit</button>
-        </form>
-        <div id="confirmationMessage" class="confirmation-message" style="display:none;">Thank you for registering! We
-          have received your details.</div>
-      </div>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h4 class="footer-title">Useful Websites</h4>
-          <div class="footer-links">
-            <a href="https://www.nbqp.gov.in" target="_blank" rel="noopener" class="footer-link">NBQP-QCI</a>
-            <a href="https://www.mpeda.gov.in" target="_blank" rel="noopener" class="footer-link">MPEDA</a>
-            <a href="https://www.fssai.gov.in" target="_blank" rel="noopener" class="footer-link">FSSAI</a>
-            <a href="https://www.iso.org" target="_blank" rel="noopener" class="footer-link">ISO</a>
-            <a href="https://www.haccpalliance.org" target="_blank" rel="noopener" class="footer-link">HACCP
-              Alliance</a>
-            <a href="https://www.fssc22000.com" target="_blank" rel="noopener" class="footer-link">FSSC 22000</a>
-            <a href="https://www.bsigroup.com" target="_blank" rel="noopener" class="footer-link">BSI Group</a>
-            <a href="https://www.dnv.com" target="_blank" rel="noopener" class="footer-link">DNV</a>
-          </div>
-        </div>
-        <div class="footer-section">
-          <h4 class="footer-title">Contact Information</h4>
-          <div class="contact-info">
-            <p><strong>AJAS Services</strong></p>
-            <p>Professional Consulting & Certification</p>
-            <p>Email: info@ajasservices.com</p>
-            <p>Phone: +91-XXXXXXXXXX</p>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2024 AJAS Services. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
-  <script type="module" src="assets/js/services-modal.js"></script>
-  <script src="assets/js/main.js"></script>
-</body>
+</section>
 
+<section class="section" id="services">
+  <div class="max">
+    <div class="svc-head-row">
+      <div class="section-head">
+        <div class="eyebrow"><span class="ln"></span>WHAT WE DO</div>
+        <h2>Complete certification support, under one roof.</h2>
+        <p class="section-sub">All 13 certifications and services, delivered by the same auditors from first gap assessment through every renewal — clear scope, clear pricing, no surprises.</p>
+      </div>
+      <a href="contact.html" class="btn-pill-cta">Book a Free Consultation<span class="pill-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="svc-photo-grid">
+      <article class="svc-card-photo">
+        <div class="svc-photo" style="background-image:url('assets/img/svc-haccp.jpg')"></div>
+        <h3>HACCP Certification</h3>
+        <p>Hazard analysis &amp; critical control points — the baseline food-safety system most buyers require first.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo" style="background-image:url('assets/img/svc-iso-9001.jpg')"></div>
+        <h3>ISO 9001 Certification</h3>
+        <p>Quality-management fundamentals — consistent processes, traceable records, fewer buyer complaints.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo" style="background-image:url('assets/img/svc-iso-22000.jpg')"></div>
+        <h3>ISO 22000 Certification</h3>
+        <p>Full food-safety management system across your supply chain, not just the plant floor.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo" style="background-image:url('assets/img/svc-brc.jpg')"></div>
+        <h3>BRC Food Certification</h3>
+        <p>The standard most UK/EU retailers require of their suppliers before they'll even place an order.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo" style="background-image:url('assets/img/svc-fssc.jpg')"></div>
+        <h3>FSSC Certification</h3>
+        <p>GFSI-recognized certification that opens doors with the largest global food and beverage buyers.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo" style="background-image:url('assets/img/svc-lab.jpg')"></div>
+        <h3>Laboratory Support</h3>
+        <p>Lab testing coordination and result interpretation, so non-conformities get caught before the audit does.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo svc-photo-tile ph-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v3H8z"/><path d="M6 5h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><circle cx="10.5" cy="13" r="2.6"/><path d="M12.6 15.1 15 17.5"/></svg></div>
+        <h3>Internal Auditing</h3>
+        <p>Scheduled internal audits that catch gaps months before the accredited body ever walks in.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo svc-photo-tile ph-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
+        <h3>BRC Packaging Certification</h3>
+        <p>Packaging-specific hygiene and quality controls for suppliers feeding into the BRC supply chain.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo svc-photo-tile ph-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15.4 15.4 0 0 1 0 18"/><path d="M12 3a15.4 15.4 0 0 0 0 18"/></svg></div>
+        <h3>Global GAP Certification</h3>
+        <p>Good agricultural practice certification for growers and exporters selling into global retail chains.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo svc-photo-tile ph-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11Z"/></svg></div>
+        <h3>Cleaning &amp; Sanitation Solutions</h3>
+        <p>Sanitation program design and validation that holds up under an accredited audit, not just a checklist.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo svc-photo-tile ph-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></div>
+        <h3>IT Solutions</h3>
+        <p>Digital record-keeping and traceability systems built around what auditors actually ask to see.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo svc-photo-tile ph-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4"/><path d="M4 7h16"/><path d="M4 7l-3 6a3 3 0 0 0 6 0L4 7Z"/><path d="M20 7l-3 6a3 3 0 0 0 6 0L20 7Z"/></svg></div>
+        <h3>ISO 17025</h3>
+        <p>Testing and calibration lab competence — for in-house or third-party labs that need accreditation.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="svc-card-photo">
+        <div class="svc-photo svc-photo-tile ph-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-5"/></svg></div>
+        <h3>Validation &amp; Verification Services</h3>
+        <p>Independent verification of your process controls, so what's on paper matches what happens on the floor.</p>
+        <a class="svc-link" href="contact.html">Book now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="lec-modal-overlay" id="lecModalOverlay">
+  <div class="lec-modal" role="dialog" aria-modal="true" aria-labelledby="lecModalHeading">
+    <button type="button" class="lec-modal-close" id="lecModalClose" aria-label="Close">&times;</button>
+    <div class="lec-modal-body" id="lecModalBody"></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="max">
+    <div class="foot-top">
+      <div class="foot-col foot-brand">
+        <a class="wordmark" href="index.html" aria-label="AJAS Services home"><img class="logo" src="assets/brand/ajas-logo-white.svg" alt="AJAS Services" width="464" height="93"></a>
+        <p style="color:rgba(255,255,255,.65); font-size:.86rem; line-height:1.6; margin:0; max-width:280px;">Food safety and quality-management certification advisory for Indian manufacturers.</p>
+        <div class="foot-contact">
+          <div class="foot-contact-row"><span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c1 .4 2 .6 3 .7a2 2 0 0 1 1.7 2Z"/></svg></span><span><a href="tel:+919987464642">099874 64642</a></span></div>
+          <div class="foot-contact-row"><span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>C-201, Kalpvrux, Sector 9, Khanda Colony, New Panvel (W), Panvel 410206</span></div>
+          <div class="foot-contact-row"><span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><a href="mailto:anilzapate@ajasservices.com">anilzapate@ajasservices.com</a></span></div>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <ul class="foot-list">
+          <li><a href="services.html#services">HACCP</a></li>
+          <li><a href="services.html#services">ISO 9001 / ISO 22000</a></li>
+          <li><a href="services.html#services">BRC / FSSC 22000</a></li>
+          <li><a href="services.html#services">Lab &amp; Sanitation Support</a></li>
+        </ul>
+        <a href="services.html#services" class="foot-viewall">View All</a>
+      </div>
+      <div class="foot-col">
+        <h4>Who We Help</h4>
+        <ul class="foot-list">
+          <li><a href="index.html#industries">Seafood &amp; Meat Plants</a></li>
+          <li><a href="index.html#industries">Dairy &amp; Produce</a></li>
+          <li><a href="index.html#industries">Distillery &amp; Retail</a></li>
+          <li><a href="index.html#industries">Hospitality &amp; Logistics</a></li>
+        </ul>
+        <a href="index.html#industries" class="foot-viewall">View All</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul class="foot-list">
+          <li><a href="about.html">Why AJAS</a></li>
+          <li><a href="services.html#lectures">Audit Lectures</a></li>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> AJAS Services. All rights reserved.</span>
+      <span><a href="login.html">Staff Login</a></span>
+    </div>
+  </div>
+</footer>
+<form name="lecture-registration" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="lecture"><input name="lecture_date"><input name="name"><input type="email" name="email"><input name="phone"><input name="bot-field"></form>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/lectures.js"></script>
+</body>
 </html>

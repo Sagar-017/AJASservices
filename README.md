@@ -1,196 +1,78 @@
-# AJAS Services - Professional Consulting & Certification
+# AJAS Services – website + staff portal
 
-A modern, responsive website for AJAS Services, a professional consulting firm specializing in Quality Management Systems, Food Safety Management Systems, Environmental Management Systems, and Occupational Health & Safety Management Systems.
+Plain HTML, CSS and JavaScript. No build step: open `index.html` or serve the folder
+(VS Code "Live Server", or `npx serve .`).
 
-## 🚀 Features
+## Website pages
 
-### Design & User Experience
-- **Modern Design System**: Clean, professional layout with corporate appeal
-- **Responsive Design**: Fully responsive across all devices (mobile, tablet, desktop)
-- **Accessibility**: WCAG compliant with keyboard navigation and screen reader support
-- **Performance Optimized**: Fast loading with optimized assets and lazy loading
+| File | Page |
+|---|---|
+| `index.html` | Home: hero, upcoming audit lectures, services, industries, FAQ |
+| `about.html` | About us and the team |
+| `services.html` | All 13 services and the upcoming audit lectures |
+| `contact.html` | Contact details and free consultation request form |
+| `login.html` | Staff login (opens the portal in `app/`) |
+| `404.html` | "Page not found" page (used automatically by Netlify) |
 
-### Technical Features
-- **Semantic HTML5**: Proper document structure with accessibility in mind
-- **Modern CSS**: CSS Grid, Flexbox, Custom Properties, and modern layout techniques
-- **Vanilla JavaScript**: No framework dependencies, pure JavaScript functionality
-- **PWA Ready**: Service worker, manifest file, and offline capabilities
-- **Animation**: Smooth scroll animations using AOS (Animate on Scroll) library
+Shared files: `assets/css/common.css` (font, logo, mobile menu, form messages),
+`assets/js/common.js` (mobile menu, contact form), `assets/js/lectures.js` (lecture cards + sign-up pop-up).
+Logo: `assets/brand/ajas-logo.svg` (dark text) and `ajas-logo-white.svg` (for dark backgrounds).
+Font: Figtree (free, included in `assets/fonts`).
 
-### Interactive Elements
-- **Responsive Navigation**: Collapsible hamburger menu for mobile
-- **Form Validation**: Real-time validation with error messaging
-- **Scroll Animations**: Elements animate in as they come into view
-- **Counter Animation**: Animated site view counter
-- **Scroll to Top**: Floating action button for easy navigation
+## Where form submissions go
 
-## 📁 Project Structure
+- **Lecture sign-ups**: sessions added by Admin/HR in the portal (Audits) appear on the website automatically,
+  and sign-ups for them are saved to the portal (Registrations). If the portal server can't be reached, the
+  sessions written in the page are shown instead and sign-ups go to **Netlify Forms** (`lecture-registration`).
+- **Consultation requests** (contact page): saved to the portal (Enquiries) when an email is given;
+  otherwise, or if the server can't be reached, they go to **Netlify Forms** (`consultation`).
+- In Netlify: *Site configuration → Forms → Enable form detection*, then redeploy. Add an email
+  notification there so new submissions reach the office inbox.
 
-```
-AJASservices/
-├── index.html              # Main homepage
-├── assets/
-│   ├── css/
-│   │   └── styles.css      # Main stylesheet
-│   ├── js/
-│   │   └── main.js         # JavaScript functionality
-│   └── img/                # Image assets (placeholder)
-├── favicon.svg             # SVG favicon
-├── manifest.webmanifest    # PWA manifest
-├── sw.js                   # Service worker
-└── README.md              # Project documentation
-```
+## Editing content
 
-## 🎨 Design System
+- Contact details are written in the footer of each page and on `contact.html`.
+- The fallback lecture cards are in `index.html` and `services.html` (`.lecture-card`). Cards hide
+  themselves after their last registration date.
 
-### Color Palette
-- **Main Brand**: `#1D4B73` (Deep Navy Blue)
-- **Primary UI**: `#215B8D` (Rich Royal Blue)
-- **Accent/CTA**: `#D4AF37` (Satin Gold)
-- **Light Surface**: `#F5F7FA` (Light Gray)
-- **Text Headings**: `#0F2537` (Dark Blue)
-- **Text Body**: `#333` (Dark Gray)
+## Portal: 1. Set up the database (one time, add-only, safe for a shared server)
+AJAS uses its **own** collections, all named `ajas_*` (`ajas_staff` = who has which AJAS access, matched by email to your existing `users` login, `ajas_plan_years`, `ajas_tasks`, `ajas_audits`, `ajas_registrations`, `ajas_enquiries`). Nothing else on your PocketBase is touched. Needs PocketBase v0.23 or newer.
 
-### Typography
-- **Headings**: Poppins, 600 weight, -0.25px letter-spacing
-- **Body**: Roboto, 400 weight, normal letter-spacing
+> ⚠ **Do NOT use the dashboard's *Settings → Import collections* for AJAS.** That screen deletes every collection that is not in the file. Use the setup page below, which only ever *adds* missing `ajas_*` collections and skips anything that already exists.
 
-### Components
-- **Cards**: Rounded corners (0.75rem), subtle shadows
-- **Buttons**: Gold accent color with hover effects
-- **Forms**: Floating labels, real-time validation
-- **Navigation**: Sticky header with backdrop blur
+1. Start the site (see step 2 below) and open `http://127.0.0.1:5500/backend/setup.html` (Live Server) .
+2. Enter the PocketBase address and your PocketBase **superuser** email + password (the account for the `/_/` dashboard; used only in that tab, never saved).
+3. Click **1. Check only** - it lists what exists (untouched) and what will be created. Then click **2. Create the missing AJAS collections**.
+4. Type the admin's email (an existing `users` login, e.g. `admin@ajas.com`) in the setup page. Step 2 also gives that email Admin access. Then sign in on `login.html` with your normal login. Add other people later under **Team & access** (their login must already exist in `users` with the same email).
+5. `js/config.js` points to `https://paperfree.bigbeetle.net`; change `DEFAULT_PB` if your server is elsewhere.
+6. Recommended: *Settings → Application → Rate limiting* ON (protects the public forms) and *Settings → Mail* (for “Forgot password” emails).
 
-## 🛠️ Technologies Used
+`backend/ajas-collections.json` is the list of collections the setup page creates.
 
-- **HTML5**: Semantic markup
-- **CSS3**: Grid, Flexbox, Custom Properties, Animations
-- **JavaScript (ES6+)**: Modern JavaScript features
-- **AOS Library**: Scroll animations
-- **Google Fonts**: Poppins and Roboto
-- **PWA**: Service Worker and Web App Manifest
+## 2. Run / publish
+Open the folder in VS Code → right-click `index.html` → **Open with Live Server** (or `python -m http.server 8080` in the folder). Upload the folder to Netlify (or connect the GitHub repo) to publish; no build step.
 
-## 📱 Responsive Breakpoints
+## 3. Who can do what
+| | Admin | HR / Employee with a tick | Everyone else |
+|---|---|---|---|
+| See own tasks (My Calendar) | ✔ | ✔ | ✔ |
+| Full team planner, add / change / delete / import | ✔ | **Planner** tick | – |
+| Add / edit audits shown on the website | ✔ | **Manage audits** tick | – |
+| See registrations + enquiries, PDF / CSV export | ✔ | **See registrations** tick | – |
+| Add people, set ticks, reset passwords | ✔ | – | – |
 
-- **Mobile**: < 768px
-- **Tablet**: 768px - 1024px
-- **Desktop**: > 1024px
+Admin sets the ticks under **Team & access**. Rules are enforced by PocketBase itself, not only by the screens.
 
-## 🚀 Getting Started
+## 4. Planner & Excel import
+* The portal opens on the **current year**; chips at the top switch to past years (locked until “Unlock editing”) or the next year.
+* **+ New year plan** makes a blank year. **Import from Excel** reads a workbook laid out like `Plan for 2025.xlsx` (one sheet per month, people across, one row per day, coloured cells) and shows a check screen first: which Excel name is which login, and what each colour means. Choose “Replace everything in <year>” to re-import cleanly.
+* Colours: blue = Audit, gold = Internal audit, yellow = client work, light blue = customer visit/audit, pink = training, white = to be confirmed, red = office/WFH, dark grey = leave, light grey = off/holiday. Words such as “Leave”, “Diwali Holiday”, “WFH …” are recognised even without colour. **Green** is not explained in the Excel legend – it is imported as “Marked (green)”.
+* Consecutive days with the same client are joined into one entry (e.g. 6–8 Jan Harshiv). Click any box to change it; tick several people to give them the same work.
 
-1. **Clone or download** the project files
-2. **Open** `index.html` in a modern web browser
-3. **For development**: Use a local server (recommended)
-   ```bash
-   # Using Python
-   python -m http.server 8000
-   
-   # Using Node.js
-   npx serve .
-   
-   # Using PHP
-   php -S localhost:8000
-   ```
+## 5. Audits & registrations
+Audits marked “Show on the website” scroll on the Home and Services pages until their date passes. Visitors register with name, email, phone; the same email cannot register twice for one audit, and registration closes automatically after the “last day to register”. Registrations appear instantly for authorised staff, who can filter, change status and **Download PDF** (table) or CSV.
 
-## 📋 Content Sections
-
-### 1. Hero Section
-- **Our Objectives** card with 4 key points
-- Professional handshake background
-- Animated entrance effects
-
-### 2. Welcome Section
-- Company introduction
-- W. Edwards Deming quote
-- Professional description
-
-### 3. Industries & Services
-- Two-column grid layout
-- Industries served (10 categories)
-- Services offered (10 services)
-- Custom bullet styling
-
-### 4. News & Events Sidebar
-- Timeline layout
-- 4 recent events with dates
-- Responsive design
-
-### 5. Contact Form
-- Professional enquiry form
-- Real-time validation
-- Success messaging
-- Mobile-responsive layout
-
-### 6. Footer
-- Useful website links
-- Contact information
-- Professional branding
-
-## 🔧 Customization
-
-### Colors
-Update the CSS custom properties in `:root`:
-```css
-:root {
-  --clr-main: #1D4B73;
-  --clr-primary: #215B8D;
-  --clr-accent: #D4AF37;
-  /* ... other colors */
-}
-```
-
-### Content
-- Update text content in `index.html`
-- Modify form fields as needed
-- Add/remove news events
-- Update contact information
-
-### Styling
-- Modify `assets/css/styles.css` for design changes
-- Add new components following the existing pattern
-- Update responsive breakpoints if needed
-
-## 📊 Performance Features
-
-- **Optimized Images**: SVG favicon, optimized hero background
-- **Lazy Loading**: Images load as they come into view
-- **Minified CSS**: Production-ready styles
-- **Efficient JavaScript**: Debounced scroll events, optimized animations
-- **PWA Caching**: Service worker for offline functionality
-
-## 🔒 Security & Best Practices
-
-- **Form Validation**: Client-side validation with error handling
-- **XSS Prevention**: Proper input sanitization
-- **HTTPS Ready**: All external resources use HTTPS
-- **Accessibility**: ARIA labels, keyboard navigation, screen reader support
-
-## 🌐 Browser Support
-
-- **Modern Browsers**: Chrome, Firefox, Safari, Edge (latest versions)
-- **Mobile Browsers**: iOS Safari, Chrome Mobile, Samsung Internet
-- **Fallbacks**: Graceful degradation for older browsers
-
-## 📈 SEO Features
-
-- **Semantic HTML**: Proper heading hierarchy
-- **Meta Tags**: Description, viewport, theme-color
-- **Structured Data**: Ready for schema markup
-- **Performance**: Optimized for Core Web Vitals
-
-## 🚀 Deployment
-
-The website is ready for deployment to any static hosting service:
-
-- **Netlify**: Drag and drop the folder
-- **Vercel**: Connect your repository
-- **GitHub Pages**: Push to a repository
-- **Traditional Hosting**: Upload files via FTP
-
-## 📞 Support
-
-For questions or customization requests, please refer to the code comments or contact the development team.
-
----
-
-**Built with ❤️ using modern web standards and best practices.** 
+## 6. Good to know
+* New logins get a random temporary password shown once to the Admin. Staff change it from the top-right menu.
+* Libraries live in `vendor/` (PocketBase SDK, ExcelJS for import, jsPDF + AutoTable for PDF), so no CDN is needed.
+* The old `sw.js` / PWA files were dropped on purpose (cached stale pages and caused confusion after updates).

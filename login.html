@@ -1,100 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | AJAS Services</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staff Login | AJAS Services</title>
+<meta name="description" content="Sign in to the AJAS Services staff portal.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e85ce">
+<link rel="icon" type="image/svg+xml" href="assets/brand/ajas-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="preload" href="assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/common.css">
+<style>
+  :root{
+    --radius:14px; --foreground:#232323; --muted-foreground:#8e8e8e; --primary:#0e85ce; --primary-2:#27edff;
+    --secondary:#85bb25; --secondary-2:#b9ee5a; --navy:#0f1828; --accent-soft:#f1faff; --border:#e4e7eb; --ring:#0e85ce;
+    color-scheme:light;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    min-height:100vh; display:flex; flex-direction:column; color:var(--foreground);
+    font-family:"Figtree",system-ui,-apple-system,sans-serif; font-size:15px;
+    background:linear-gradient(125deg, var(--navy) 0%, var(--primary) 130%); position:relative; overflow-x:hidden;
+  }
+  .bg-pattern{ position:fixed; inset:0; pointer-events:none; opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1.5px, transparent 1.5px); background-size:26px 26px; }
+  .bg-blob{ position:fixed; width:420px; height:420px; border-radius:50%; background:var(--secondary); opacity:.16; filter:blur(70px); right:-120px; top:-150px; pointer-events:none; }
+  .top{ position:relative; z-index:1; max-width:1180px; width:100%; margin:0 auto; padding:18px max(24px, env(safe-area-inset-left,0px)); display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .top .logo{ height:32px; width:auto; display:block; }
+  .top a.back{ color:rgba(255,255,255,.85); font-size:.86rem; font-weight:500; text-decoration:none; }
+  .top a.back:hover{ color:#fff; }
+  main{ position:relative; z-index:1; flex:1; display:flex; align-items:center; justify-content:center; padding:24px 18px 64px; }
+  .card{ width:100%; max-width:420px; background:#fff; border-radius:20px; padding:36px 32px 30px; box-shadow:0 40px 80px -30px rgba(0,0,0,.45); }
+  .eyebrow{ font-size:.72rem; letter-spacing:.1em; color:var(--primary); font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:10px; text-transform:uppercase; }
+  .eyebrow .ln{ width:28px; height:1px; background:var(--primary); display:inline-block; }
+  h1{ font-size:1.6rem; font-weight:700; margin:0 0 8px; color:#1c2128; letter-spacing:-.01em; }
+  .sub{ color:var(--muted-foreground); font-size:.9rem; line-height:1.55; margin:0 0 24px; }
+  .field{ display:flex; flex-direction:column; gap:7px; margin-bottom:16px; }
+  .field label{ font-size:.78rem; font-weight:600; color:#1c2128; }
+  .field input[type=email], .field input[type=password], .field input[type=text]{
+    font:inherit; font-size:.92rem; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:#fcfcfd; color:var(--foreground); width:100%;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .field input:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(14,133,206,.15); }
+  .pw-wrap{ position:relative; }
+  .pw-wrap input{ padding-right:68px !important; }
+  .pw-wrap button{ position:absolute; right:6px; top:50%; transform:translateY(-50%); border:none; background:none; color:var(--primary); font:inherit; font-size:.8rem; font-weight:600; padding:6px 10px; border-radius:8px; cursor:pointer; }
+  .row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:4px 0 20px; }
+  .check{ display:inline-flex; align-items:center; gap:8px; font-size:.84rem; color:#4b5661; cursor:pointer; }
+  .check input{ accent-color:var(--primary); width:16px; height:16px; }
+  .linklike{ border:none; background:none; padding:0; font:inherit; font-size:.84rem; color:var(--primary); font-weight:600; cursor:pointer; }
+  .linklike:hover{ text-decoration:underline; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; font:inherit; font-size:.92rem; font-weight:700; border-radius:8px; padding:13px 18px; border:none; cursor:pointer; text-decoration:none;
+    color:#fff; background:linear-gradient(115deg, var(--primary) 12%, var(--primary-2) 88%); box-shadow:0 10px 24px -10px rgba(14,133,206,.5); }
+  .btn:focus-visible, .linklike:focus-visible, .pw-wrap button:focus-visible{ outline:2px solid var(--ring); outline-offset:2px; }
+  .btn svg{ width:14px; height:14px; }
+  .form-error{ font-size:.86rem; line-height:1.5; border-radius:10px; padding:11px 14px; margin:0 0 16px; background:#fdf0ef; color:#9b2c22; border:1px solid #f3c9c4; }
+  .form-ok{ font-size:.86rem; line-height:1.5; border-radius:10px; padding:11px 14px; margin:0 0 16px; background:#f4fbe9; color:#3d5a0c; border:1px solid rgba(133,187,37,.35); }
+  #loggedIn p{ color:#4b5661; font-size:.92rem; line-height:1.55; }
+  .foot{ position:relative; z-index:1; text-align:center; color:rgba(255,255,255,.55); font-size:.78rem; padding:0 18px 22px; }
+</style>
 </head>
-
 <body>
-    <!-- Top Certification Ribbon -->
-    <div class="certification-ribbon">
-        <div class="container">
-            <div class="ribbon-links">
-                <a href="#" class="ribbon-link">ISO 9001:2015</a>
-                <a href="#" class="ribbon-link">ISO 14001:2015</a>
-                <a href="#" class="ribbon-link">ISO 45001:2018</a>
-                <a href="#" class="ribbon-link">HACCP</a>
-                <a href="#" class="ribbon-link">FSSC 22000</a>
-            </div>
-        </div>
+<div class="bg-pattern" aria-hidden="true"></div><div class="bg-blob" aria-hidden="true"></div>
+<header class="top">
+  <a href="index.html" aria-label="AJAS Services home"><img class="logo" src="assets/brand/ajas-logo-white.svg" alt="AJAS Services" width="464" height="93"></a>
+  <a class="back" href="index.html">&larr; Back to website</a>
+</header>
+<main id="main">
+  <div class="card">
+    <div class="eyebrow"><span class="ln"></span>Staff portal</div>
+    <h1>Staff login</h1>
+    <p class="sub">Sign in to see your calendar, the planner and the registrations you have access to.</p>
+    <div id="loggedIn" hidden>
+      <p>You are signed in as <b id="who"></b>.</p>
+      <a class="btn" href="app/index.html">Open portal</a>
+      <p style="margin-top:1rem; text-align:center"><button class="linklike" id="switchUser" type="button">Sign in as someone else</button></p>
     </div>
-    <header class="header">
-        <div class="container">
-            <nav class="navbar">
-                <div class="navbar-brand">
-                    <h1 class="logo">AJAS Services</h1>
-                </div>
-                <button class="navbar-toggle" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="navbar-menu">
-                    <li><a href="/" class="nav-link">Home</a></li>
-                    <li><a href="objective.html" class="nav-link">Objective</a></li>
-                    <li><a href="about.html" class="nav-link">About</a></li>
-                    <li><a href="services.html" class="nav-link">Services</a></li>
-                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
-                    <li><a href="login.html" class="nav-link active">Login</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    <main>
-        <div class="login-box" id="loginContainer">
-            <h2>Select Role</h2>
-            <button class="role-btn" id="adminBtn">Admin</button>
-            <button class="role-btn" id="clientBtn">Client</button>
-            <button class="role-btn" id="employeeBtn">Employee</button>
-        </div>
-        <div id="maintenance-modal" class="modal" style="display:none;">
-            <div class="modal-content">
-                <span class="close-modal" id="close-modal">&times;</span>
-                <p>This section is under maintenance.</p>
-            </div>
-        </div>
-    </main>
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4 class="footer-title">Useful Websites</h4>
-                    <div class="footer-links">
-                        <a href="https://www.nbqp.gov.in" target="_blank" rel="noopener"
-                            class="footer-link">NBQP-QCI</a>
-                        <a href="https://www.mpeda.gov.in" target="_blank" rel="noopener" class="footer-link">MPEDA</a>
-                        <a href="https://www.fssai.gov.in" target="_blank" rel="noopener" class="footer-link">FSSAI</a>
-                        <a href="https://www.iso.org" target="_blank" rel="noopener" class="footer-link">ISO</a>
-                        <a href="https://www.haccpalliance.org" target="_blank" rel="noopener" class="footer-link">HACCP
-                            Alliance</a>
-                        <a href="https://www.fssc22000.com" target="_blank" rel="noopener" class="footer-link">FSSC
-                            22000</a>
-                        <a href="https://www.bsigroup.com" target="_blank" rel="noopener" class="footer-link">BSI
-                            Group</a>
-                        <a href="https://www.dnv.com" target="_blank" rel="noopener" class="footer-link">DNV</a>
-                    </div>
-                </div>
-                <div class="footer-section">
-                    <h4 class="footer-title">Contact Information</h4>
-                    <div class="contact-info">
-                        <p><strong>AJAS Services</strong></p>
-                        <p>Professional Consulting & Certification</p>
-                        <p>Email: info@ajasservices.com</p>
-                        <p>Phone: +91-XXXXXXXXXX</p>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 AJAS Services. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-    <script src="assets/js/main.js"></script>
-    <script type="module" src="js/login.js"></script>
+    <form id="loginForm" novalidate>
+      <div id="loginErr" class="form-error" role="alert" hidden></div>
+      <div id="loginOk" class="form-ok" role="status" hidden></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><div class="pw-wrap"><input id="password" type="password" autocomplete="current-password" required><button type="button" id="showPw" aria-controls="password">Show</button></div></div>
+      <div class="row"><label class="check"><input type="checkbox" id="remember" checked> Keep me signed in</label><button type="button" class="linklike" id="forgot">Forgot password?</button></div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </div>
+</main>
+<footer class="foot">&copy; <span data-year>2026</span> AJAS Services</footer>
+<script src="assets/js/common.js"></script>
+<script type="module" src="js/login.js"></script>
 </body>
-
 </html>
