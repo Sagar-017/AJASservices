@@ -1,344 +1,884 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AJAS Services - Professional Consulting & Certification</title>
-    <meta name="description"
-        content="AJAS Services provides professional consulting and certification services across multiple industries including food safety, quality management, and environmental standards.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AJAS Services | Food Safety Certification Consultants, New Panvel</title>
+<meta name="description" content="AJAS Services helps food manufacturers and exporters across India get certified for HACCP, ISO 22000, ISO 9001, BRC and FSSC 22000, with free audit lectures and hands-on support.">
+<meta name="theme-color" content="#0e85ce">
+<link rel="canonical" href="https://ajasservices.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AJAS Services">
+<meta property="og:title" content="AJAS Services | Food Safety Certification Consultants, New Panvel">
+<meta property="og:description" content="AJAS Services helps food manufacturers and exporters across India get certified for HACCP, ISO 22000, ISO 9001, BRC and FSSC 22000, with free audit lectures and hands-on support.">
+<meta property="og:url" content="https://ajasservices.com/">
+<meta property="og:image" content="https://ajasservices.com/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/brand/ajas-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+<link rel="preload" href="assets/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/common.css">
+<style>
+  
+  :root{
+    --radius: 14px;
+    --background:#ffffff;
+    --card:#ffffff;
+    --foreground:#232323;
+    --muted-foreground:#8e8e8e;
+    --primary:#0e85ce;
+    --primary-2:#27edff;
+    --primary-foreground:#ffffff;
+    --accent-soft:#f1faff;
+    --secondary:#85bb25;
+    --secondary-2:#b9ee5a;
+    --navy:#0f1828;
+    --navy-foreground:#f3f4f6;
+    --border:#e4e7eb;
+    --ring:#0e85ce;
+    color-scheme: light;
+  }
+  
+  :root[data-theme="dark"]{
+    --background:#0b1420; --card:#101b26; --foreground:#e8ecef; --muted-foreground:#93a1ab;
+    --primary:#49b2e6; --primary-2:#27edff; --primary-foreground:#071019;
+    --accent-soft:#102636; --secondary:#8bd13a; --secondary-2:#4caf50;
+    --navy:#0f1828; --navy-foreground:#f3f4f6; --border:#1f2c38; --ring:#49b2e6;
+    color-scheme: dark;
+  }
 
-    <!-- Preload critical fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap"
-        rel="stylesheet">
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; scroll-padding-top:96px; }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  html,body{ background:var(--background); overflow-x:hidden; }
+  body{
+    color:var(--foreground); font-family:"Figtree",system-ui,-apple-system,sans-serif; font-size:15px;
+    padding-left:max(48px, env(safe-area-inset-left,0px));
+    padding-right:max(48px, env(safe-area-inset-right,0px));
+  }
+  a{ color:inherit; }
+  .max{ max-width:1180px; margin:0 auto; }
+  .label{ font-size:.7rem; letter-spacing:.09em; text-transform:uppercase; font-weight:600; }
 
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script type="module" src="./js/counter.js"></script>
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-size:.86rem; font-weight:500; border-radius:calc(var(--radius) - 6px);
+    padding:11px 18px; border:1px solid transparent; cursor:pointer; white-space:nowrap;
+    transition:background-color .15s ease, border-color .15s ease, opacity .15s ease;
+  }
+  .btn:focus-visible{ outline:2px solid var(--ring); outline-offset:2px; }
+  .btn-outline{ background:transparent; border-color:var(--border); color:var(--foreground); }
+  .btn-outline:hover{ background:var(--accent-soft); }
+  .btn-gradient{
+    color:var(--primary-foreground); border:none;
+    background:linear-gradient(115deg, var(--primary) 12%, var(--primary-2) 88%);
+    box-shadow:0 10px 24px -10px rgba(14,133,206,.5);
+  }
+  .btn-gradient svg{ width:14px; height:14px; }
+  .btn svg{ width:14px; height:14px; flex:none; }
+  .badge{
+    display:inline-flex; align-items:center; border-radius:999px; font-size:.82rem; font-weight:500;
+    padding:12px 20px; background:var(--accent-soft); color:var(--primary);
+  }
+  .chip-navy{
+    display:inline-block; border-radius:999px; font-size:.72rem; font-weight:600; letter-spacing:.06em;
+    padding:9px 18px; background:var(--navy); color:var(--navy-foreground); border:1px solid rgba(255,255,255,.08);
+  }
+  .rule{ border:none; border-top:1px solid var(--border); margin:0; }
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="assets/css/styles.css">
+  .hero-header{ position:fixed; top:0; left:0; right:0; z-index:50; padding-block: 14px 0; }
+  .hero-header-inner{
+    max-width:1180px; margin:0 auto;
+    padding-left:max(48px, env(safe-area-inset-left,0px)); padding-right:max(48px, env(safe-area-inset-right,0px));
+  }
+  .nav-pill{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:rgba(255,255,255,.34); border:1px solid rgba(255,255,255,.4); border-radius:14px;
+    padding:8px 10px 8px 14px; box-shadow:0 12px 28px -18px rgba(15,24,40,.35);
+    backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%);
+  }
+  .wordmark{ display:flex; align-items:center; gap:7px; font-weight:600; font-size:.92rem; white-space:nowrap; color:#232323; }
+  .wordmark .mark{ width:8px; height:8px; border-radius:3px; background:var(--primary); flex:none; }
+  .wordmark .co{ font-weight:500; color:#5b6670; }
+  nav.links{ display:none; align-items:center; gap:1px; }
+  @media (min-width:860px){ nav.links{ display:flex; } }
+  nav.links a{
+    position:relative; display:flex; align-items:center; gap:5px; text-decoration:none; color:#4b5661;
+    font-size:.82rem; font-weight:500; padding:7px 12px; border-radius:9px; white-space:nowrap;
+  }
+  nav.links a.active{ font-weight:600; color:#1c2128; }
+  nav.links a.active::after{
+    content:""; position:absolute; left:50%; bottom:0px; transform:translateX(-50%);
+    width:18px; height:3px; border-radius:99px; background:var(--primary);
+  }
+  .nav-login{
+    display:none; text-decoration:none; color:#4b5661; font-size:.82rem; font-weight:500;
+    padding:7px 14px; border-radius:9px; white-space:nowrap; transition:color .15s ease;
+  }
+  @media (min-width:860px){ .nav-login{ display:flex; align-items:center; } }
+  .nav-login:hover{ color:#1c2128; }
+  nav.links a svg{ width:10px; height:10px; opacity:.6; }
+  .btn-nav-cta{
+    padding:9px 24px; font-size:.82rem; font-weight:700;
+    position:relative; overflow:hidden; isolation:isolate;
+  }
+  .btn-nav-cta .full, .btn-nav-cta .short{ position:relative; z-index:2; top:-1px; }
+  .btn-nav-cta .arrow-wrap{
+    position:relative; z-index:2; display:inline-block;
+    width:14px; height:14px; overflow:hidden; vertical-align:middle;
+  }
+  .btn-nav-cta .arrow-wrap svg{
+    position:absolute; top:0; left:0; width:14px; height:14px;
+    transition:transform .4s cubic-bezier(.4,0,.2,1);
+  }
+  .btn-nav-cta .arrow-wrap .ic-1{ transform:translateX(0); }
+  .btn-nav-cta .arrow-wrap .ic-2{ transform:translateX(-160%); }
+  .btn-nav-cta:hover .arrow-wrap .ic-1{ transform:translateX(160%); }
+  .btn-nav-cta:hover .arrow-wrap .ic-2{ transform:translateX(0); }
+  @media (prefers-reduced-motion: reduce){
+    .btn-nav-cta .arrow-wrap svg{ transition:none; }
+    .btn-nav-cta:hover .arrow-wrap .ic-1{ transform:translateX(0); }
+    .btn-nav-cta:hover .arrow-wrap .ic-2{ transform:translateX(-160%); }
+  }
+  .btn-nav-cta::before{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.65) 50%, transparent 65%);
+    transform:translateX(-130%);
+    animation:btn-sheen 3.2s ease-in-out infinite;
+  }
+  @keyframes btn-sheen{
+    0%, 25%{ transform:translateX(-130%); }
+    55%, 100%{ transform:translateX(130%); }
+  }
+  .btn-nav-cta::after{
+    content:""; position:absolute; left:50%; top:50%; z-index:1;
+    width:0; height:0; border-radius:50%; background:rgba(255,255,255,.4);
+    transform:translate(-50%,-50%); transition:width .5s ease, height .5s ease;
+    pointer-events:none;
+  }
+  .btn-nav-cta:hover::after{ width:260px; height:260px; }
+  @media (prefers-reduced-motion: reduce){ .btn-nav-cta::before{ animation:none; display:none; } }
+  .btn-nav-cta .short{ display:none; }
+  @media (max-width:560px){
+    .btn-nav-cta{ padding:8px 14px; }
+    .btn-nav-cta .full{ display:none; }
+    .btn-nav-cta .short{ display:inline; }
+  }
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  .hero{
+    position:relative; overflow:hidden; width:100%;
+    min-height:100vh; display:flex; align-items:center;
+    padding-block: 112px 380px;
+  }
+  .hero-media{ position:absolute; inset:0; z-index:0; }
+  .hero-media img{
+    width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block;
+    filter:grayscale(1); transition:filter 1.1s ease;
+  }
+  .hero:hover .hero-media img{ filter:grayscale(0); }
+  @media (prefers-reduced-motion: reduce){ .hero-media img{ transition:none; } }
+  .hero-media::after{
+    content:""; position:absolute; inset:0; transition:opacity .6s ease;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.45) 0%, rgba(255,255,255,0) 10%),
+      linear-gradient(100deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.64) 24%, rgba(255,255,255,.34) 44%, rgba(255,255,255,.12) 70%),
+      rgba(255,255,255,.24);
+  }
+  .hero:hover .hero-media::after{ opacity:.15; }
+  .hero-inner{
+    position:relative; z-index:1; max-width:1180px; width:100%; margin:0 auto;
+    padding-left:max(48px, env(safe-area-inset-left,0px)); padding-right:max(48px, env(safe-area-inset-right,0px));
+  }
+  .hero-content{ max-width:700px; text-align:left; }
+  @media (max-width:640px){
+    body, .hero-header-inner, .hero-inner, .svc-section .max{
+      padding-left:max(18px, env(safe-area-inset-left,0px));
+      padding-right:max(18px, env(safe-area-inset-right,0px));
+    }
+  }
 
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="manifest.webmanifest">
+  h1.headline{ font-size:clamp(1.5rem,3.2vw,2.2rem); line-height:1.12; letter-spacing:-.03em; }
+  h1.headline .grey{ color:#6b7580; font-weight:400; }
+  h1.headline .dark{ color:#262b31; font-weight:500; }
+  .roll-line{
+    display:block; margin-top:0; font-size:clamp(1.7rem,4vw,2.5rem); font-weight:600;
+    line-height:1.1; letter-spacing:-.03em;
+  }
+  .roll-mask{ display:inline-block; overflow:hidden; height:1.15em; vertical-align:top; }
+  .roll-track{ display:flex; flex-direction:column; transition:transform .65s cubic-bezier(.4,0,.2,1); will-change:transform; }
+  .roll-item{
+    height:1.15em; line-height:1.15em; white-space:nowrap;
+    background:linear-gradient(115deg, var(--primary) 12%, var(--primary-2) 88%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  .lede-center{ display:none; } 
+  .trust-row{ margin-top:12px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+  .chip-navy{ display:none; } 
+  .cert-label{
+    display:flex; align-items:center; gap:9px;
+    font-size:.66rem; letter-spacing:.09em; text-transform:uppercase; font-weight:600;
+    color:#51606b; margin-bottom:2px;
+  }
+  .cert-label .ln{ width:22px; height:1px; background:var(--primary); display:inline-block; flex:none; }
+  .badge-pill-row{ display:flex; flex-wrap:wrap; gap:10px; max-width:100%; overflow-y:visible; padding:8px 4px 14px; margin:-8px -4px -14px; -ms-overflow-style:none; scrollbar-width:none; }
+  .badge-pill-row::-webkit-scrollbar{ display:none; }
+  .badge-row{ display:contents; }
+  .badge--onphoto{
+    gap:6px; padding:8px 16px 8px 12px; font-size:.78rem; flex:none; white-space:nowrap;
+    background:linear-gradient(135deg, rgba(255,255,255,.48), rgba(255,255,255,.16));
+    color:#20252b; border:1px solid rgba(255,255,255,.55);
+    backdrop-filter:blur(14px) saturate(160%); -webkit-backdrop-filter:blur(14px) saturate(160%);
+    box-shadow:0 6px 18px -10px rgba(15,24,40,.3), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .badge--onphoto:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(135deg, rgba(255,255,255,.6), rgba(255,255,255,.24));
+    box-shadow:0 12px 26px -12px rgba(15,24,40,.4), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .badge--onphoto .ic{ width:14px; height:14px; color:#a9c700; flex:none; }
+
+  .fields{ display:grid; grid-template-columns:1fr; gap:0; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--card); position:relative; z-index:1; box-shadow:0 20px 44px -26px rgba(15,24,40,.35); }
+  @media (min-width:700px){ .fields{ grid-template-columns:repeat(3,1fr); margin-top:-64px; } }
+  .field{ padding:22px 24px; border-bottom:1px solid var(--border); }
+  @media (min-width:700px){ .field{ border-bottom:none; border-right:1px solid var(--border); } .field:last-child{ border-right:none; } }
+  .field:last-child{ border-bottom:none; }
+  .field .k{ font-size:.66rem; letter-spacing:.1em; color:var(--muted-foreground); text-transform:uppercase; font-weight:600; }
+  .field .v{ font-size:1.5rem; font-weight:600; margin-top:8px; }
+  .field .d{ font-size:.85rem; color:var(--muted-foreground); margin-top:4px; }
+
+  .section{ padding-block:72px; }
+  .industries-section{ padding-bottom:48px; }
+  .industries-section .section-head{ margin-bottom:28px; text-align:center; max-width:none; }
+  .industries-section .eyebrow{ justify-content:center; }
+  .industries-section .section-sub{ margin-left:auto; margin-right:auto; }
+  .section-head{ max-width:56ch; margin-bottom:40px; }
+  .eyebrow{ font-size:.72rem; letter-spacing:.1em; color:var(--primary); font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:10px; text-transform:uppercase; }
+  .eyebrow .ln{ width:28px; height:1px; background:var(--primary); display:inline-block; }
+  .section-head h2{ font-size:clamp(1.5rem,3vw,2rem); line-height:1.2; font-weight:600; }
+  .section-sub{ color:var(--muted-foreground); font-size:.95rem; line-height:1.6; margin-top:12px; max-width:50ch; }
+
+  .svc-section{
+    position:relative; left:50%; right:50%; width:100vw; margin-left:-50vw; margin-right:-50vw;
+    background:#f2f8e9;
+  }
+  .svc-section .max{
+    padding-left:max(48px, env(safe-area-inset-left,0px)); padding-right:max(48px, env(safe-area-inset-right,0px));
+  }
+  .svc-head-row{
+    display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:40px;
+  }
+  .svc-head-row .section-head{ margin-bottom:0; }
+  .btn-pill-cta{
+    display:inline-flex; align-items:center; flex:none; text-decoration:none;
+    background:linear-gradient(100deg, #ffffff 0%, var(--accent-soft) 58%, #d7ecfa 100%);
+    border:1px solid rgba(14,133,206,.18); border-radius:999px; padding:5px 5px 5px 22px;
+    font-size:.9rem; font-weight:700; color:#122033;
+    transition:box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+  }
+  .btn-pill-cta:hover{ box-shadow:0 18px 34px -16px rgba(14,133,206,.35); transform:translateY(-2px); border-color:transparent; }
+  .btn-pill-cta .pill-arrow{
+    width:38px; height:38px; border-radius:50%; margin-left:16px; flex:none; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(115deg, var(--primary) 12%, var(--primary-2) 88%); color:#fff;
+    transition:transform .3s ease;
+  }
+  .btn-pill-cta .pill-arrow svg{ width:16px; height:16px; transition:transform .3s ease; }
+  .btn-pill-cta:hover .pill-arrow{ transform:rotate(-4deg); }
+  .btn-pill-cta.cta-green{ background:linear-gradient(100deg, #ffffff 0%, #f4fbe9 58%, #e3f3cd 100%); border-color:rgba(133,187,37,.3); }
+  .btn-pill-cta.cta-green .pill-arrow{ background:linear-gradient(115deg, var(--secondary) 12%, var(--secondary-2) 88%); }
+  .btn-pill-cta.cta-green:hover{ border-color:rgba(133,187,37,.55); box-shadow:0 18px 34px -16px rgba(133,187,37,.4); }
+  .btn-pill-cta:hover .pill-arrow svg{ transform:translateX(3px); }
+
+  .svc-grid{ display:grid; grid-template-columns:1fr; gap:22px; }
+  @media (min-width:640px){ .svc-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (min-width:980px){ .svc-grid{ grid-template-columns:repeat(3,1fr); } }
+  .svc-card{
+    position:relative; overflow:hidden; background:var(--card); border:1px solid var(--border);
+    border-radius:20px; padding:0 0 24px; transition:transform .4s cubic-bezier(.22,.61,.36,1), box-shadow .4s ease, border-color .4s ease;
+  }
+  .svc-card:hover{ transform:translateY(-6px); border-color:transparent; box-shadow:0 30px 54px -28px rgba(15,24,40,.28); }
+  .svc-media{
+    position:relative; overflow:hidden; aspect-ratio:4/3; margin-bottom:20px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .svc-media-bg{ position:absolute; inset:0; transition:transform .6s cubic-bezier(.22,.61,.36,1); }
+  .svc-card:hover .svc-media-bg{ transform:scale(1.08) rotate(1deg); }
+  .svc-media.t-blue .svc-media-bg{ background:linear-gradient(135deg, #d7ecfa 0%, var(--accent-soft) 60%, #eaf6ff 100%); }
+  .svc-media.t-green .svc-media-bg{ background:linear-gradient(135deg, #eef7dc 0%, #f4fbe9 60%, #e3f3cd 100%); }
+  .svc-media.t-navy .svc-media-bg{ background:linear-gradient(135deg, #e7edf5 0%, #f1f5fb 55%, #dbe6f2 100%); }
+  .svc-media.t-photo .svc-media-bg{ background-size:cover; background-position:center; }
+  .svc-media.t-photo{ align-items:flex-start; justify-content:flex-start; }
+  .svc-media.t-photo::after{
+    content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(15,24,40,0) 55%, rgba(15,24,40,.38) 100%);
+    pointer-events:none;
+  }
+  .svc-icon{
+    position:relative; z-index:2; width:60px; height:60px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,.75); color:var(--primary); box-shadow:0 10px 26px -14px rgba(15,24,40,.25);
+    transition:transform .4s cubic-bezier(.22,.61,.36,1);
+  }
+  .svc-media.t-green .svc-icon{ color:var(--secondary); }
+  .svc-media.t-photo .svc-icon{ width:42px; height:42px; margin:14px; background:rgba(255,255,255,.85); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); }
+  .svc-icon svg{ width:27px; height:27px; }
+  .svc-media.t-photo .svc-icon svg{ width:19px; height:19px; }
+  .svc-card:hover .svc-icon{ transform:scale(1.1) rotate(-4deg); }
+  .svc-card h3{ font-size:1.04rem; font-weight:700; margin:0 20px 8px; }
+  .svc-card p{ font-size:.87rem; line-height:1.6; color:var(--muted-foreground); margin:0 20px; }
+
+  .lecture-scroller{
+    position:relative; overflow:hidden;
+    left:50%; right:50%; width:100vw; margin-left:-50vw; margin-right:-50vw;
+  }
+  .lecture-scroller:not(.looping){ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .lecture-scroller.looping{
+    -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+    mask-image:linear-gradient(90deg, transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%);
+  }
+  .lecture-track{
+    display:flex; gap:18px; width:max-content;
+    padding:20px max(48px, env(safe-area-inset-left,0px)) 28px;
+  }
+  .lecture-scroller.looping .lecture-track{ animation:lecture-marquee 34s linear infinite; }
+  .lecture-scroller.looping:hover .lecture-track{ animation-play-state:paused; }
+  @keyframes lecture-marquee{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+  .lecture-card{
+    flex:none; width:272px; display:flex; flex-direction:column; gap:10px;
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:20px 20px 18px; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    text-decoration:none; color:inherit;
+  }
+  .lecture-card:hover{ transform:translateY(-4px); border-color:#e8ebee; box-shadow:0 22px 40px -24px rgba(15,24,40,.28); }
+  .lecture-top{ display:flex; align-items:center; justify-content:space-between; }
+  .lecture-date{
+    flex:none; width:44px; height:44px; border-radius:12px;
+    background:var(--secondary); color:#fff;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+  }
+  .lecture-date .ld-day{ font-size:1rem; font-weight:700; }
+  .lecture-date .ld-mon{ font-size:.5rem; letter-spacing:.06em; margin-top:2px; text-transform:uppercase; }
+  .lecture-chip{
+    flex:none; display:inline-flex; align-items:center; padding:6px 13px; border-radius:999px;
+    background:#f1f3f5; color:#8a929c; font-size:.72rem; font-weight:600; letter-spacing:.01em;
+    transition:background-color .3s ease, color .3s ease;
+  }
+  .lecture-card:hover .lecture-chip{ background:var(--accent-soft); color:var(--primary); }
+  .lecture-body h3{ font-size:.95rem; font-weight:600; margin:0 0 4px; line-height:1.3; }
+  .lecture-body p{ font-size:.82rem; color:var(--muted-foreground); line-height:1.45; margin:0; }
+  @media (max-width:640px){
+    .lecture-track{ padding:20px max(18px, env(safe-area-inset-left,0px)) 28px; }
+    .lecture-card{ width:230px; }
+  }
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .svc-grid .reveal:nth-child(1){ transition-delay:.02s; }
+  .svc-grid .reveal:nth-child(2){ transition-delay:.10s; }
+  .svc-grid .reveal:nth-child(3){ transition-delay:.18s; }
+  .svc-grid .reveal:nth-child(4){ transition-delay:.26s; }
+  .svc-grid .reveal:nth-child(5){ transition-delay:.34s; }
+  .svc-grid .reveal:nth-child(6){ transition-delay:.42s; }
+
+  .industry-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:860px; margin:0 auto; }
+  .chip-industry{
+    display:inline-flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--border);
+    border-radius:999px; padding:6px 18px 6px 6px; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .chip-industry:hover{
+    transform:translateY(-3px); border-color:rgba(185,238,90,.32);
+    box-shadow:0 14px 28px -14px rgba(15,24,40,.25);
+  }
+  .ci-icon{
+    width:30px; height:30px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+    background:#eef7dc; color:var(--secondary); transition:background .25s ease, color .25s ease;
+  }
+  .chip-industry:hover .ci-icon{
+    background:linear-gradient(115deg, var(--secondary) 12%, var(--secondary-2) 88%); color:#fff;
+  }
+  .ci-icon svg{ width:15px; height:15px; }
+  .ci-label{ font-size:.84rem; font-weight:600; color:#1c2128; white-space:nowrap; }
+  @media (max-width:640px){
+    .industry-chips{ gap:8px; }
+    .chip-industry{ padding:5px 14px 5px 5px; }
+    .ci-icon{ width:26px; height:26px; }
+    .ci-icon svg{ width:13px; height:13px; }
+    .ci-label{ font-size:.8rem; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .chip-industry{ transition:none; }
+    .ci-icon{ transition:none; }
+    .svc-card, .lecture-card{ transition:background-color .2s ease, border-color .2s ease; }
+    .svc-card:hover, .lecture-card:hover{ transform:none; box-shadow:none; }
+    .svc-media-bg{ transition:none; }
+    .svc-card:hover .svc-media-bg{ transform:none; }
+    .svc-icon{ transition:none; }
+    .svc-card:hover .svc-icon{ transform:none; }
+    .btn-pill-cta, .btn-pill-cta .pill-arrow, .btn-pill-cta .pill-arrow svg{ transition:none; }
+    .btn-pill-cta:hover{ transform:none; }
+    .lecture-chip{ transition:none; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .lecture-scroller.looping .lecture-track{ animation:none; }
+    .lec-modal-close{ transition:none; }
+  }
+
+  .lec-modal-overlay{
+    position:fixed; inset:0; background:rgba(15,24,40,.55); z-index:999;
+    display:none; align-items:center; justify-content:center; padding:24px;
+  }
+  .lec-modal-overlay.open{ display:flex; }
+  .lec-modal{
+    position:relative; background:#fff; border-radius:18px; max-width:440px; width:100%;
+    padding:34px 28px 28px; box-shadow:0 40px 80px -30px rgba(15,24,40,.45);
+    max-height:90vh; overflow-y:auto;
+  }
+  .lec-modal-close{
+    position:absolute; top:14px; right:14px; width:32px; height:32px; border:none; background:none;
+    font-size:22px; line-height:1; color:var(--muted-foreground); cursor:pointer; border-radius:8px;
+    display:flex; align-items:center; justify-content:center; transition:background-color .2s ease, color .2s ease;
+  }
+  .lec-modal-close:hover{ background:var(--accent-soft); color:var(--primary); }
+  .lec-modal-body h3{ font-size:1.2rem; font-weight:700; margin:0 0 20px; color:#1c2128; line-height:1.35; padding-right:22px; }
+  .lec-modal-meta{ display:flex; flex-direction:column; gap:7px; margin-bottom:26px; font-size:.9rem; color:#1c2128; }
+  .lec-modal-meta strong{ font-weight:600; }
+  .lec-modal-form{ display:flex; flex-direction:column; gap:18px; }
+  .lec-modal-form label{ display:flex; flex-direction:column; gap:8px; font-size:.86rem; font-weight:600; color:#1c2128; }
+  .lec-modal-form input{
+    font:inherit; padding:11px 14px; border:1px solid var(--border); border-radius:10px; outline:none;
+    color:#1c2128; transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .lec-modal-form input:focus{ border-color:var(--primary); box-shadow:0 0 0 3px rgba(14,133,206,.15); }
+  .lec-modal-submit{ margin-top:4px; width:100%; justify-content:center; border:none; cursor:pointer; }
+  .lec-modal-confirm{ text-align:center; padding:10px 0 2px; }
+  .lec-modal-confirm .lcm-icon{
+    width:56px; height:56px; border-radius:50%; background:var(--accent-soft); color:var(--primary);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+  }
+  .lec-modal-confirm .lcm-icon svg{ width:26px; height:26px; }
+  .lec-modal-confirm h3{ padding-right:0; }
+  .lec-modal-confirm p{ color:var(--muted-foreground); font-size:.9rem; line-height:1.6; margin:0 0 24px; }
+
+  .ledger{ display:flex; flex-direction:column; }
+  .ledger-row{ display:grid; grid-template-columns: 56px 1fr; gap:18px; padding-block:22px; border-top:1px solid var(--border); }
+  .ledger-row:last-child{ border-bottom:1px solid var(--border); }
+  @media (min-width:700px){ .ledger-row{ grid-template-columns: 56px 220px 1fr; } }
+  .ledger-no{ font-size:.95rem; color:var(--primary); font-weight:600; }
+  .ledger-name{ font-weight:600; font-size:1.02rem; }
+  .ledger-desc{ color:var(--muted-foreground); font-size:.92rem; line-height:1.55; max-width:62ch; }
+
+  .band{
+    position:relative; overflow:hidden; color:var(--primary-foreground);
+    background:linear-gradient(120deg, var(--navy) 0%, var(--primary) 130%);
+    border-radius:var(--radius); padding:48px 28px; text-align:center; isolation:isolate;
+  }
+  .band h2{ color:#fff; font-size:clamp(1.4rem,3vw,1.9rem); max-width:26ch; margin:0 auto; font-weight:600; }
+  .band p{ color:rgba(255,255,255,.78); max-width:52ch; margin:14px auto 0; line-height:1.55; }
+  .band .btn-gradient{ margin-top:24px; background:#fff; color:var(--navy); box-shadow:none; background-image:none; }
+  .band-blob{ position:absolute; width:360px; height:360px; border-radius:50%; background:var(--secondary); opacity:.18; filter:blur(50px); right:-80px; bottom:-90px; z-index:-1; }
+
+  .why-grid{ display:grid; grid-template-columns:1fr; gap:32px; }
+  @media (min-width:860px){ .why-grid{ grid-template-columns: .9fr 1.1fr; gap:56px; } }
+  .why-grid p{ line-height:1.65; color:var(--muted-foreground); margin:0 0 14px; }
+  .why-grid p:last-child{ margin-bottom:0; }
+  .founder{ font-size:.8rem; color:var(--muted-foreground); margin-top:18px; }
+  .founder b{ color:var(--foreground); }
+
+  .faq-grid{ display:grid; grid-template-columns:1fr; gap:36px; }
+  @media (min-width:900px){ .faq-grid{ grid-template-columns:.85fr 1.15fr; gap:64px; } }
+  .faq-left{ position:relative; }
+  @media (min-width:900px){ .faq-left{ position:sticky; top:28px; align-self:start; } }
+  .faq-left .eyebrow{ margin-bottom:22px; }
+  .faq-left h2{ font-size:clamp(1.5rem,3vw,2rem); line-height:1.2; font-weight:600; color:#1e2938; }
+  .faq-left h2 .accent{ color:var(--primary); font-weight:700; }
+  .faq-sub{ color:#687281; line-height:1.6; margin-top:20px; max-width:38ch; }
+  .faq-left .btn-gradient{ margin-top:22px; }
+
+  .faq-list{ display:flex; flex-direction:column; gap:12px; }
+  .faq-item{
+    border-radius:20px; background:#f3f4f6; overflow:hidden;
+    transition:background .3s ease, box-shadow .3s ease;
+  }
+  .faq-item[open]{ background:#fff; border:1px solid var(--border); box-shadow:0 20px 40px -26px rgba(15,24,40,.3); }
+  .faq-item summary{
+    list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:22px 26px; font-weight:500; font-size:1rem; line-height:1.4; color:#1e2938;
+  }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-chevron{
+    width:34px; height:34px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+    background:#99a4b1; color:#fff; transition:transform .3s ease, background .3s ease, color .3s ease;
+    transform:rotate(-90deg);
+  }
+  .faq-item[open] .faq-chevron{ transform:rotate(0deg); background:linear-gradient(117deg, var(--primary) 11.45%, var(--primary-2) 84.8%); }
+  .faq-chevron svg{ width:15px; height:15px; }
+  .faq-answer{ padding:0 26px 24px; color:#687281; line-height:1.6; font-size:.92rem; }
+
+  .contact-grid{ display:grid; grid-template-columns:1fr; gap:36px; }
+  @media (min-width:900px){ .contact-grid{ grid-template-columns:.9fr 1.1fr; gap:56px; align-items:start; } }
+  .contact-left p{ color:var(--muted-foreground); line-height:1.6; margin-top:14px; max-width:46ch; }
+  .contact-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:36px 32px; box-shadow:0 30px 60px -36px rgba(15,24,40,.25);
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .cf-row{ display:flex; flex-direction:column; gap:7px; }
+  .cf-row label{ font-size:.78rem; font-weight:600; color:#1c2128; }
+  .cf-row input, .cf-row textarea{
+    font:inherit; font-size:.9rem; padding:12px 14px; border-radius:10px; border:1px solid var(--border);
+    background:#fcfcfd; color:var(--foreground); transition:border-color .2s ease, box-shadow .2s ease; width:100%;
+  }
+  .cf-row input:focus, .cf-row textarea:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(14,133,206,.15); }
+  .cf-row textarea{ resize:vertical; min-height:100px; font-family:inherit; }
+  .cf-2col{ display:grid; grid-template-columns:1fr; gap:18px; }
+  @media (min-width:520px){ .cf-2col{ grid-template-columns:1fr 1fr; } }
+  .contact-card .btn{ margin-top:6px; justify-content:center; }
+
+  .site-footer{
+    background:#0f1828; color:#fff; padding-block:56px 26px;
+    position:relative; left:50%; right:50%; width:100vw; margin-left:-50vw; margin-right:-50vw;
+  }
+  .site-footer .max{
+    display:flex; flex-direction:column; gap:36px;
+    padding-left:max(48px, env(safe-area-inset-left,0px)); padding-right:max(48px, env(safe-area-inset-right,0px));
+  }
+  .foot-top{ display:grid; grid-template-columns:1fr; gap:36px; }
+  @media (min-width:860px){ .foot-top{ grid-template-columns:1.3fr .8fr .8fr .8fr; gap:28px; } }
+  .foot-brand .wordmark{ color:#fff; font-size:1.3rem; margin-bottom:16px; }
+  .foot-brand .wordmark .mark{ background:var(--secondary); }
+  .foot-brand .wordmark .co{ color:rgba(255,255,255,.65); }
+  .foot-contact{ display:flex; flex-direction:column; gap:18px; margin-top:22px; }
+  .foot-contact-row{ display:flex; align-items:flex-start; gap:14px; font-size:1rem; color:#99a4b1; line-height:1.4; }
+  .foot-contact-row .fc-icon{ width:26px; height:26px; flex:none; display:flex; align-items:center; justify-content:center; color:var(--secondary); }
+  .foot-contact-row .fc-icon svg{ width:24px; height:24px; }
+  .foot-social{ display:flex; gap:11px; margin-top:22px; }
+  .foot-social a{
+    width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.05); display:flex; align-items:center; justify-content:center;
+    color:#fff; transition:background .25s ease, transform .25s ease;
+  }
+  .foot-social a:hover{ background:var(--secondary); transform:translateY(-2px); }
+  .foot-social svg{ width:17px; height:17px; }
+  .foot-col h4{ font-size:1.05rem; color:#fff; margin:0 0 16px; font-weight:700; }
+  .foot-list{ list-style:disc; padding-left:19px; margin:0; }
+  .foot-list li{ margin-bottom:11px; }
+  .foot-list a{ font-size:.9rem; color:#d1d5dc; text-decoration:none; transition:color .2s ease; }
+  .foot-list a:hover{ color:#fff; }
+  .foot-viewall{ display:inline-block; margin-top:4px; font-size:.86rem; color:var(--secondary); text-decoration:underline; font-weight:600; }
+  .foot-lower{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px; }
+  .foot-bottom{
+    padding-top:22px; border-top:1px solid rgba(255,255,255,.1); display:flex; flex-wrap:wrap; gap:12px;
+    justify-content:space-between; font-size:.78rem; color:#687281;
+  }
+  .foot-bottom a{ color:rgba(255,255,255,.5); text-decoration:none; margin-left:16px; }
+  .foot-bottom a:hover{ color:#fff; }
+</style>
 </head>
-
 <body>
-    <!-- Top Certification Ribbon -->
-    <div class="certification-ribbon">
-        <div class="container">
-            <div class="ribbon-links">
-                <a href="#" class="ribbon-link">ISO 9001:2015</a>
-                <a href="#" class="ribbon-link">ISO 14001:2015</a>
-                <a href="#" class="ribbon-link">ISO 45001:2018</a>
-                <a href="#" class="ribbon-link">HACCP</a>
-                <a href="#" class="ribbon-link">FSSC 22000</a>
-            </div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="hero-header">
+    <div class="hero-header-inner">
+      <div class="nav-pill">
+        <a class="wordmark" href="index.html" aria-label="AJAS Services home"><img class="logo" src="assets/brand/ajas-logo.svg" alt="AJAS Services" width="464" height="93"></a>
+        <nav class="links">
+          <a href="index.html" class="active" aria-current="page">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div style="display:flex; align-items:center; gap:4px;">
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="login.html" class="nav-login">Login</a>
+          <a href="contact.html" class="btn btn-gradient btn-nav-cta"><span class="full">Contact Us</span><span class="short">Contact Us</span></a>
         </div>
+      </div>
+      <nav class="mnav" id="mnav" aria-label="Menu" hidden><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="contact.html">Contact</a><hr><a href="login.html">Login</a></nav>
     </div>
+  </header>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="container">
-            <nav class="navbar">
-                <div class="navbar-brand">
-                    <h1 class="logo">AJAS Services</h1>
-                </div>
+<main id="main">
+<section class="hero">
+  <div class="hero-media" aria-hidden="true"><img src="assets/img/hero-inspection.jpg" srcset="assets/img/hero-inspection-960.jpg 960w, assets/img/hero-inspection.jpg 1536w" sizes="100vw" alt="" width="1536" height="1024" fetchpriority="high"></div>
 
-                <button class="navbar-toggle" aria-label="Toggle navigation">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h1 class="headline">
+        <span class="grey">Get your factory </span><span class="dark">certified for</span>
+        <span class="roll-line">
+          <span class="roll-mask">
+            <span class="roll-track" id="rollTrack">
+              <span class="roll-item">Seafood Plants</span>
+              <span class="roll-item">Dairy Units</span>
+              <span class="roll-item">Meat Processors</span>
+              <span class="roll-item">Spice Exporters</span>
+            </span>
+          </span>
+        </span>
+      </h1>
 
-                <ul class="navbar-menu">
-                    <li><a href="/" class="nav-link active">Home</a></li>
-                    <li><a href="objective.html" class="nav-link">Objective</a></li>
-                    <li><a href="about.html" class="nav-link">About</a></li>
-                    <li><a href="services.html" class="nav-link">Services</a></li>
-                    <li><a href="contact.html" class="nav-link">Contact Us</a></li>
-                    <li><a href="login.html" class="nav-link">Login</a></li>
-                </ul>
-            </nav>
+      <div class="trust-row">
+        <div class="cert-label"><span class="ln"></span>Certifications we prepare you for</div>
+        <div class="badge-pill-row">
+          <span class="badge badge--onphoto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>HACCP</span>
+          <span class="badge badge--onphoto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>ISO 9001</span>
+          <span class="badge badge--onphoto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>ISO 22000</span>
+          <span class="badge badge--onphoto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>BRC</span>
+          <span class="badge badge--onphoto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>FSSC 22000</span>
         </div>
-    </header>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Main Content -->
-    <main>
-        <!-- Main Row: Welcome + News -->
-        <div class="container">
-            <div class="main-row">
-                <div class="welcome-section">
-                    <h2 class="section-title">Welcome to AJAS Services!</h2>
-                    <div class="welcome-text">
-                        <p>AJAS Services is a professional consulting firm specializing in Quality Management Systems,
-                            Food Safety Management Systems, Environmental Management Systems, and Occupational Health &
-                            Safety Management Systems. We provide comprehensive consulting services to help
-                            organizations achieve and maintain international standards and certifications.</p>
-                        <blockquote class="quote">
-                            "Quality is not an act, it is a habit." - W. Edwards Deming
-                        </blockquote>
-                        <p>Our team of experienced consultants works closely with organizations to understand their
-                            unique needs and develop customized solutions that drive continuous improvement and
-                            operational excellence.</p>
-                    </div>
-                </div>
-                <div class="news-section">
-                    <!-- Site View Count at the top -->
-                    <div class="stats-card">
-                        <div class="stats-icon">👁️</div>
-                        <div class="stats-info">
-                            <span class="stats-label">Site View Count</span>
-                            <span id="viewcounter" class="stats-number" data-count="0">0</span>
-                        </div>
-                    </div>
-                    <div class="news-header">News & Events</div>
-                    <div class="news-items-wrapper">
-                        <div class="news-items">
-                            <div class="news-item">
-                                <div class="date-tile">15 Dec</div>
-                                <div class="news-title">ISO 9001:2025 Update Seminar</div>
-                                <div class="news-desc">Join us for an informative session on the latest updates to ISO
-                                    9001 standards and their impact on your organization.</div>
-                            </div>
-                            <div class="news-item">
-                                <div class="date-tile">22 Nov</div>
-                                <div class="news-title">Food Safety Awareness Workshop</div>
-                                <div class="news-desc">Comprehensive workshop covering HACCP principles, food safety
-                                    hazards, and best practices for food businesses.</div>
-                            </div>
-                            <div class="news-item">
-                                <div class="date-tile">08 Nov</div>
-                                <div class="news-title">Environmental Management Training</div>
-                                <div class="news-desc">Learn about ISO 14001 implementation, environmental aspects, and
-                                    sustainable business practices.</div>
-                            </div>
-                            <div class="news-item">
-                                <div class="date-tile">25 Oct</div>
-                                <div class="news-title">Internal Auditor Certification</div>
-                                <div class="news-desc">Professional training program for internal auditors covering
-                                    audit techniques and management system standards.</div>
-                            </div>
-                            <!-- Duplicate for looping -->
-                            <div class="news-item">
-                                <div class="date-tile">15 Dec</div>
-                                <div class="news-title">ISO 9001:2025 Update Seminar</div>
-                                <div class="news-desc">Join us for an informative session on the latest updates to ISO
-                                    9001 standards and their impact on your organization.</div>
-                            </div>
-                            <div class="news-item">
-                                <div class="date-tile">22 Nov</div>
-                                <div class="news-title">Food Safety Awareness Workshop</div>
-                                <div class="news-desc">Comprehensive workshop covering HACCP principles, food safety
-                                    hazards, and best practices for food businesses.</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section class="section" id="lectures">
+  <div class="max">
+    <div class="section-head">
+      <div class="eyebrow"><span class="ln"></span>LEARN WITH US</div>
+      <h2>Upcoming audit lectures</h2>
+      <p class="section-sub">Free, hour-long sessions on the standards and audit practices that come up most with our clients — open to anyone preparing for certification.</p>
+    </div>
+    <div class="lecture-scroller">
+      <div class="lecture-track">
+        <a class="lecture-card reveal" href="#lectures" data-lec-title="HACCP Recertification: What Auditors Check First" data-lec-date="12 December 2026" data-lec-time="11:00 AM" data-lec-lastreg="10 December 2026">
+          <div class="lecture-top">
+            <div class="lecture-date"><span class="ld-day">12</span><span class="ld-mon">Dec</span></div>
+            <span class="lecture-chip">Register</span>
+          </div>
+          <div class="lecture-body">
+            <h3>HACCP Recertification: What Auditors Check First</h3>
+            <p>A practical walkthrough of the gaps that trip up plants most often at their HACCP renewal audit.</p>
+          </div>
+        </a>
+        <a class="lecture-card reveal" href="#lectures" data-lec-title="FSSC 22000 v6 — What's Changed for Exporters" data-lec-date="18 December 2026" data-lec-time="11:00 AM" data-lec-lastreg="16 December 2026">
+          <div class="lecture-top">
+            <div class="lecture-date"><span class="ld-day">18</span><span class="ld-mon">Dec</span></div>
+            <span class="lecture-chip">Register</span>
+          </div>
+          <div class="lecture-body">
+            <h3>FSSC 22000 v6 — What's Changed for Exporters</h3>
+            <p>What the latest FSSC revision means for your documentation and your next surveillance audit.</p>
+          </div>
+        </a>
+        <a class="lecture-card reveal" href="#lectures" data-lec-title="Lab Validation &amp; Sanitation Program Design" data-lec-date="08 January 2027" data-lec-time="11:00 AM" data-lec-lastreg="06 January 2027">
+          <div class="lecture-top">
+            <div class="lecture-date"><span class="ld-day">08</span><span class="ld-mon">Jan</span></div>
+            <span class="lecture-chip">Register</span>
+          </div>
+          <div class="lecture-body">
+            <h3>Lab Validation &amp; Sanitation Program Design</h3>
+            <p>Building a sanitation validation program that holds up on the audit floor, not just on paper.</p>
+          </div>
+        </a>
+        <a class="lecture-card reveal" href="#lectures" data-lec-title="BRC vs ISO 22000 — Choosing the Right Standard First" data-lec-date="22 January 2027" data-lec-time="11:00 AM" data-lec-lastreg="20 January 2027">
+          <div class="lecture-top">
+            <div class="lecture-date"><span class="ld-day">22</span><span class="ld-mon">Jan</span></div>
+            <span class="lecture-chip">Register</span>
+          </div>
+          <div class="lecture-body">
+            <h3>BRC vs ISO 22000 — Choosing the Right Standard First</h3>
+            <p>A side-by-side look at both standards to help first-time exporters pick the right starting point.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section svc-section" id="services">
+  <div class="max">
+    <div class="svc-head-row reveal">
+      <div class="section-head">
+        <div class="eyebrow"><span class="ln"></span>WHAT WE DO</div>
+        <h2>Every plant deserves a certification it can trust</h2>
+        <p class="section-sub">Complete certification solutions for the first-time applicant, the seasoned exporter, and every audit cycle in between.</p>
+      </div>
+      <a href="services.html" class="btn-pill-cta cta-green">View all services<span class="pill-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-card reveal">
+        <div class="svc-media t-photo"><div class="svc-media-bg" style="background-image:url('assets/img/svc-haccp.jpg')"></div><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></div></div>
+        <h3>HACCP</h3>
+        <p>Hazard analysis &amp; critical control points — the baseline food-safety system most buyers require first.</p>
+      </article>
+      <article class="svc-card reveal">
+        <div class="svc-media t-photo"><div class="svc-media-bg" style="background-image:url('assets/img/svc-iso-9001.jpg')"></div><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.2 7 21l5-2.5L17 21l-1.5-7.8"/></svg></div></div>
+        <h3>ISO 9001:2015</h3>
+        <p>Quality-management fundamentals — consistent processes, traceable records, fewer buyer complaints.</p>
+      </article>
+      <article class="svc-card reveal">
+        <div class="svc-media t-photo"><div class="svc-media-bg" style="background-image:url('assets/img/svc-iso-22000.jpg')"></div><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v8.5L5.5 18a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 10.5V2"/><path d="M8.5 15h7"/><path d="M8.5 2h7"/></svg></div></div>
+        <h3>ISO 22000</h3>
+        <p>Full food-safety management system across your supply chain, not just the plant floor.</p>
+      </article>
+      <article class="svc-card reveal">
+        <div class="svc-media t-photo"><div class="svc-media-bg" style="background-image:url('assets/img/svc-brc.jpg')"></div><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div></div>
+        <h3>BRC Food &amp; Packaging</h3>
+        <p>The standard most UK/EU retailers require of their suppliers before they'll even place an order.</p>
+      </article>
+      <article class="svc-card reveal">
+        <div class="svc-media t-photo"><div class="svc-media-bg" style="background-image:url('assets/img/svc-fssc.jpg')"></div><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h6l4 4v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v4h4"/><path d="M9.5 13.5l1.8 1.8 3.2-3.6"/></svg></div></div>
+        <h3>FSSC 22000</h3>
+        <p>GFSI-recognized certification that opens doors with the largest global food and beverage buyers.</p>
+      </article>
+      <article class="svc-card reveal">
+        <div class="svc-media t-photo"><div class="svc-media-bg" style="background-image:url('assets/img/svc-lab.jpg')"></div><div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6"/><path d="M10 2v6.2L4.8 17a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 8.2V2"/><path d="M7.5 14h9"/></svg></div></div>
+        <h3>Lab, Sanitation &amp; Validation</h3>
+        <p>Ongoing lab support, sanitation program validation, and the re-certification cycle after you're certified.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section industries-section" id="industries" style="padding-top:48px">
+  <div class="max">
+    <div class="section-head">
+      <div class="eyebrow"><span class="ln"></span>WHO WE SERVE</div>
+      <h2>Industries we serve</h2>
+      <p class="section-sub">Food safety looks different on every production line — we've audited most of them.</p>
+    </div>
+    <div class="industry-chips">
+      <div class="chip-industry"><span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s4-5 10-5 8 5 8 5-4 5-8 5-10-5-10-5Z"/><path d="M19 9c1 1 2 2 2 3s-1 2-2 3"/><circle cx="16.2" cy="11" r=".6" fill="currentColor" stroke="none"/></svg></span><span class="ci-label">Seafood</span></div>
+      <div class="chip-industry"><span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.3c0-4.3 3.3-7.8 7.6-7.8s7.4 2.7 7.4 6.6-3.3 7.8-7.6 7.8-7.4-2.7-7.4-6.6Z"/><path d="M8.5 9 13.5 13"/><path d="M10 6.5 15.5 11"/></svg></span><span class="ci-label">Meat</span></div>
+      <div class="chip-industry"><span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3h9"/><path d="M8.3 3l1 16.5a2 2 0 0 0 2 1.9h1.4a2 2 0 0 0 2-1.9L15.7 3"/><path d="M8 10h8"/></svg></span><span class="ci-label">Dairy</span></div>
+      <div class="chip-industry"><span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13c0-5 4-9 9-9h5v5c0 5-4 9-9 9H5v-5Z"/><path d="M5 19 13 11"/></svg></span><span class="ci-label">Produce</span></div>
+      <div class="chip-industry"><span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4c2-1 4-1 5 1 1 2 0 4-2 5"/><path d="M10 10c3-1 7 0 8 4s-2 7-6 6-5-5-3-8"/></svg></span><span class="ci-label">Spices</span></div>
+      <div class="chip-industry"><span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v4l2 3v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V2Z"/><path d="M8 13h8"/></svg></span><span class="ci-label">Distillery</span></div>
+      <div class="chip-industry"><span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg></span><span class="ci-label">Retail</span></div>
+      <div class="chip-industry"><span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M11 13h8a2 2 0 0 1 2 2v3"/><path d="M3 21v-3h18v3"/><circle cx="6" cy="10" r="1.3"/></svg></span><span class="ci-label">Hospitality</span></div>
+      <div class="chip-industry"><span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><span class="ci-label">Logistics</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq-section" id="faq">
+  <div class="max faq-grid">
+    <div class="faq-left">
+      <div class="eyebrow"><span class="ln"></span>QUESTIONS &amp; ANSWERS</div>
+      <h2><span class="accent">Quick answers</span> to what most of our clients ask us.</h2>
+      <p class="faq-sub">Can't find what you're looking for? Our team is just a call away.</p>
+      <a href="contact.html" class="btn btn-gradient">Contact Us<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" name="faq-group" open>
+        <summary>Why should I hire a certification consultant instead of handling it in-house?<span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="faq-answer">Auditors who've seen hundreds of plants spot gaps faster than a team learning the standard from scratch — fewer failed audits, fewer re-submissions, and a coach who stays on through renewal.</div>
+      </details>
+      <details class="faq-item" name="faq-group">
+        <summary>How long does certification typically take?<span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="faq-answer">Most HACCP and ISO 22000 engagements run 8–12 weeks from gap assessment to audit-ready, depending on how close your current documentation already is to the standard.</div>
+      </details>
+      <details class="faq-item" name="faq-group">
+        <summary>Can you guarantee we'll pass the accredited audit?<span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="faq-answer">No one honestly can — the accredited body audits independently of us. What we guarantee is that you walk in prepared: every gap closed, every record in order, no surprises on the day.</div>
+      </details>
+      <details class="faq-item" name="faq-group">
+        <summary>Do you work with first-time exporters who've never been audited?<span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="faq-answer">Yes — that's most of our client base. We start with a plain-language walkthrough of what the standard actually requires before touching any paperwork.</div>
+      </details>
+      <details class="faq-item" name="faq-group">
+        <summary>What happens after we're certified?<span class="faq-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <div class="faq-answer">We stay on for the surveillance audits and re-certification cycle, plus ongoing lab and sanitation support, so compliance doesn't slip between visits.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="lec-modal-overlay" id="lecModalOverlay">
+  <div class="lec-modal" role="dialog" aria-modal="true" aria-labelledby="lecModalHeading">
+    <button type="button" class="lec-modal-close" id="lecModalClose" aria-label="Close">&times;</button>
+    <div class="lec-modal-body" id="lecModalBody"></div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="max">
+    <div class="foot-top">
+      <div class="foot-col foot-brand">
+        <a class="wordmark" href="index.html" aria-label="AJAS Services home"><img class="logo" src="assets/brand/ajas-logo-white.svg" alt="AJAS Services" width="464" height="93"></a>
+        <p style="color:rgba(255,255,255,.65); font-size:.86rem; line-height:1.6; margin:0; max-width:280px;">Food safety and quality-management certification advisory for Indian manufacturers.</p>
+        <div class="foot-contact">
+          <div class="foot-contact-row"><span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c1 .4 2 .6 3 .7a2 2 0 0 1 1.7 2Z"/></svg></span><span><a href="tel:+919987464642">099874 64642</a></span></div>
+          <div class="foot-contact-row"><span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>C-201, Kalpvrux, Sector 9, Khanda Colony, New Panvel (W), Panvel 410206</span></div>
+          <div class="foot-contact-row"><span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span><a href="mailto:anilzapate@ajasservices.com">anilzapate@ajasservices.com</a></span></div>
         </div>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <ul class="foot-list">
+          <li><a href="#services">HACCP</a></li>
+          <li><a href="#services">ISO 9001 / ISO 22000</a></li>
+          <li><a href="#services">BRC / FSSC 22000</a></li>
+          <li><a href="#services">Lab &amp; Sanitation Support</a></li>
+        </ul>
+        <a href="#services" class="foot-viewall">View All</a>
+      </div>
+      <div class="foot-col">
+        <h4>Who We Help</h4>
+        <ul class="foot-list">
+          <li><a href="#industries">Seafood &amp; Meat Plants</a></li>
+          <li><a href="#industries">Dairy &amp; Produce</a></li>
+          <li><a href="#industries">Distillery &amp; Retail</a></li>
+          <li><a href="#industries">Hospitality &amp; Logistics</a></li>
+        </ul>
+        <a href="#industries" class="foot-viewall">View All</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <ul class="foot-list">
+          <li><a href="about.html">Why AJAS</a></li>
+          <li><a href="services.html#lectures">Audit Lectures</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> AJAS Services. All rights reserved.</span>
+      <span><a href="login.html">Staff Login</a></span>
+    </div>
+  </div>
+</footer>
 
-        <!-- New Side-by-Side Section Block -->
-        <section class="objectives-services-grid">
-            <div class="container">
-                <div class="grid-cards">
-                    <!-- Objective Section (Left) -->
-                    <div class="card objectives-card" data-aos="fade-right">
-                        <h2 class="card-title">Our Objectives</h2>
-                        <ul class="objectives-list">
-                            <li>To provide professional consulting services in the field of Quality Management Systems,
-                                Food Safety Management Systems, Environmental Management Systems, and Occupational
-                                Health & Safety Management Systems.</li>
-                            <li>To assist organizations in achieving and maintaining international standards and
-                                certifications.</li>
-                            <li>To provide training and awareness programs for organizations and individuals.</li>
-                            <li>To contribute to the continuous improvement of organizational performance and customer
-                                satisfaction.</li>
-                        </ul>
-                        <p class="objectives-desc">
-                            Interest is in helping organizations to improve the performance of the quality management
-                            programs and projects used to implement their system and organization change, in order to
-                            achieve planned benefits from certification. Provide guidance on the hygienic engineering
-                            aspects of manufacturing safe and wholesome food.
-                        </p>
-                        <a href="objective.html" class="read-more-btn">Explore</a>
-                    </div>
-                    <!-- Industries & Services Section (Right) -->
-                    <div class="card services-card" data-aos="fade-left">
-                        <h2 class="card-title">Industries & Services</h2>
-                        <div class="mini-section">
-                            <h3 class="mini-title">Industries We Serve</h3>
-                            <ul class="services-list">
-                                <li>Food & Beverage</li>
-                                <li>Manufacturing</li>
-                                <li>Healthcare</li>
-                                <li>Pharmaceuticals</li>
-                                <li>Automotive</li>
-                                <li>Construction</li>
-                                <li>Information Technology</li>
-                                <li>Education</li>
-                                <li>Retail</li>
-                                <li>Logistics & Transportation</li>
-                            </ul>
-                        </div>
-                        <div class="mini-section" style="margin-top:1.25rem;">
-                            <h3 class="mini-title">Our Services</h3>
-                            <ul class="services-list">
-                                <li>ISO 9001:2015 Quality Management Systems</li>
-                                <li>ISO 14001:2015 Environmental Management Systems</li>
-                                <li>ISO 45001:2018 Occupational Health & Safety</li>
-                                <li>HACCP Food Safety Management</li>
-                                <li>FSSC 22000 Food Safety Certification</li>
-                                <li>ISO 22000 Food Safety Management</li>
-                                <li>GAP (Good Agricultural Practices)</li>
-                                <li>GMP (Good Manufacturing Practices)</li>
-                                <li>Internal Auditor Training</li>
-                                <li>Management System Implementation</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<script src="assets/js/lectures.js"></script>
+<script>
+  try{
+    var track = document.getElementById('rollTrack');
+    if(track){
+      var items = track.querySelectorAll('.roll-item');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(!reduce && items.length > 1){
+        var i = 0;
+        setInterval(function(){
+          i = (i + 1) % items.length;
+          var h = items[0].getBoundingClientRect().height;
+          track.style.transform = 'translateY(' + (-i * h) + 'px)';
+        }, 2200);
+      }
+    }
+  }catch(e){}
 
-        <!-- Send Enquiry at the bottom, centered -->
-        <div class="container">
-            <section class="send-enquiry-bottom">
-                <div class="contact-form-container">
-                    <h3 class="form-title">Send Enquiry</h3>
-                    <form class="contact-form" id="enquiryForm">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name" class="form-label">Name *</label>
-                                <input type="text" id="name" name="name" class="form-input" required>
-                                <span class="error-message" id="nameError"></span>
-                            </div>
-                            <div class="form-group">
-                                <label for="phone" class="form-label">Phone *</label>
-                                <input type="tel" id="phone" name="phone" class="form-input" required>
-                                <span class="error-message" id="phoneError"></span>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="email" class="form-label">Email *</label>
-                            <input type="email" id="email" name="email" class="form-input" required>
-                            <span class="error-message" id="emailError"></span>
-                        </div>
-                        <div class="form-group">
-                            <label for="company" class="form-label">Company</label>
-                            <input type="text" id="company" name="company" class="form-input">
-                        </div>
-                        <div class="form-group">
-                            <label for="nature" class="form-label">Nature of business</label>
-                            <select id="nature" name="nature" class="form-select">
-                                <option value="">--Select--</option>
-                                <option value="fish">Fish and Fish products Processing</option>
-                                <option value="meat">Meat Processing</option>
-                                <option value="snacks">Snacks Industries</option>
-                                <option value="frozen">Fresh Frozen Fruit and Vegetables</option>
-                                <option value="fruit">Fruit pulp Industries</option>
-                                <option value="flour">Flour Industries</option>
-                                <option value="spice">Spice Industries</option>
-                                <option value="packaged">Packaged Drinking Water</option>
-                                <option value="distilleries">Distilleries</option>
-                                <option value="sugar">Sugar Industries</option>
-                                <option value="starch">Starch Industries</option>
-                                <option value="retail">Retail Sector</option>
-                                <option value="hotel">Hotel, Resorts & Restaurants</option>
-                                <option value="agriculture">Agriculture Sector</option>
-                                <option value="warehousing">Warehousing, Logistics and Supply Chain</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="service" class="form-label">Nature of service Request</label>
-                            <select id="service" name="service" class="form-select">
-                                <option value="">--Select--</option>
-                                <option value="haccp">HACCP certification</option>
-                                <option value="brcfood">BRC FOOD certification</option>
-                                <option value="auditing">Internal Auditing</option>
-                                <option value="brcpackaging">BRC Packaging certification</option>
-                                <option value="iso22000">ISO 22000 certification</option>
-                                <option value="fssc">FSSC certification</option>
-                                <option value="iso9001">ISO 9001 certification</option>
-                                <option value="globalgap">Global Gap certification</option>
-                                <option value="lab">Laboratory Support</option>
-                                <option value="cleaning">Cleaning and sanitation solution</option>
-                                <option value="it">IT solutions</option>
-                                <option value="iso17025">ISO 17025</option>
-                                <option value="validation">Validation verification services</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="message" class="form-label">Message</label>
-                            <textarea id="message" name="message" class="form-textarea" rows="4"></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">
-                            <span>Send Enquiry</span>
-                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-                            </svg>
-                        </button>
-                    </form>
-                </div>
-            </section>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4 class="footer-title">Useful Websites</h4>
-                    <div class="footer-links">
-                        <a href="https://www.nbqp.gov.in" target="_blank" rel="noopener"
-                            class="footer-link">NBQP-QCI</a>
-                        <a href="https://www.mpeda.gov.in" target="_blank" rel="noopener" class="footer-link">MPEDA</a>
-                        <a href="https://www.fssai.gov.in" target="_blank" rel="noopener" class="footer-link">FSSAI</a>
-                        <a href="https://www.iso.org" target="_blank" rel="noopener" class="footer-link">ISO</a>
-                        <a href="https://www.haccpalliance.org" target="_blank" rel="noopener" class="footer-link">HACCP
-                            Alliance</a>
-                        <a href="https://www.fssc22000.com" target="_blank" rel="noopener" class="footer-link">FSSC
-                            22000</a>
-                        <a href="https://www.bsigroup.com" target="_blank" rel="noopener" class="footer-link">BSI
-                            Group</a>
-                        <a href="https://www.dnv.com" target="_blank" rel="noopener" class="footer-link">DNV</a>
-                    </div>
-                </div>
-
-                <div class="footer-section">
-                    <h4 class="footer-title">Contact Information</h4>
-                    <div class="contact-info">
-                        <p><strong>AJAS Services</strong></p>
-                        <p>Professional Consulting & Certification</p>
-                        <p>Email: info@ajasservices.com</p>
-                        <p>Phone: +91-XXXXXXXXXX</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2024 AJAS Services. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scroll to Top Button -->
-    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 15l-6-6-6 6" />
-        </svg>
-    </button>
-
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="assets/js/main.js"></script>
+  try{
+    var revealEls = document.querySelectorAll('.reveal');
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduceMotion || !('IntersectionObserver' in window)){
+      revealEls.forEach(function(el){ el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold:0.15, rootMargin:'0px 0px -40px 0px' });
+      revealEls.forEach(function(el){ io.observe(el); });
+    }
+  }catch(e){}
+</script>
+<form name="lecture-registration" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="lecture"><input name="lecture_date"><input name="name"><input type="email" name="email"><input name="phone"><input name="bot-field"></form>
+<script src="assets/js/common.js"></script>
 </body>
-
 </html>

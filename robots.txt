@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /app/
+Disallow: /backend/
+Disallow: /login.html
+
+Sitemap: https://ajasservices.com/sitemap.xml

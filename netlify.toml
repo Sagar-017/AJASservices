@@ -1,0 +1,56 @@
+# Static site: no build step. Publish directory is the repository root.
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/app/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# Old ajasservices.com page addresses keep working
+[[redirects]]
+  from = "/Default.aspx"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/About.aspx"
+  to = "/about.html"
+  status = 301
+[[redirects]]
+  from = "/Objectives.aspx"
+  to = "/about.html"
+  status = 301
+[[redirects]]
+  from = "/Services.aspx"
+  to = "/services.html"
+  status = 301
+[[redirects]]
+  from = "/ContactUs.aspx"
+  to = "/contact.html"
+  status = 301
+[[redirects]]
+  from = "/objective.html"
+  to = "/about.html"
+  status = 301
+[[redirects]]
+  from = "/admin-dashboard.html"
+  to = "/app/index.html"
+  status = 301
+
+# Old offline-cache file must never be cached by the browser
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

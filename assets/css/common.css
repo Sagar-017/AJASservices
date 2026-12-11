@@ -1,0 +1,88 @@
+/* Shared pieces used by every public page: font, logo, mobile menu, form messages. */
+@font-face{ font-family:"Figtree"; font-style:normal; font-weight:400; font-display:swap; src:url("../fonts/figtree-latin-400-normal.woff2") format("woff2"); }
+@font-face{ font-family:"Figtree"; font-style:normal; font-weight:500; font-display:swap; src:url("../fonts/figtree-latin-500-normal.woff2") format("woff2"); }
+@font-face{ font-family:"Figtree"; font-style:normal; font-weight:600; font-display:swap; src:url("../fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+@font-face{ font-family:"Figtree"; font-style:normal; font-weight:700; font-display:swap; src:url("../fonts/figtree-latin-700-normal.woff2") format("woff2"); }
+@font-face{ font-family:"Figtree"; font-style:normal; font-weight:800; font-display:swap; src:url("../fonts/figtree-latin-800-normal.woff2") format("woff2"); }
+
+html,body{ margin:0; padding:0; }
+img{ max-width:100%; }
+[hidden]{ display:none !important; }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.skip-link{ position:absolute; left:12px; top:-60px; z-index:1000; background:#fff; color:#0f1828; padding:10px 16px; border-radius:10px; font-weight:600; text-decoration:none; box-shadow:0 10px 24px -12px rgba(15,24,40,.4); }
+.skip-link:focus{ top:12px; }
+
+/* ---------- logo (mark + registered name) ---------- */
+.wordmark{ text-decoration:none; }
+.wordmark .logo{ display:block; height:30px; width:auto; }
+.site-header .wordmark .logo{ height:32px; }
+.foot-brand .wordmark .logo{ height:46px; }
+@media (max-width:560px){
+  .wordmark .logo, .site-header .wordmark .logo{ height:26px; }
+}
+
+/* ---------- mobile menu (only below 860px, desktop nav is unchanged) ---------- */
+.nav-toggle{
+  display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; flex:none;
+  border-radius:10px; cursor:pointer; margin-right:6px; padding:0;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.4); color:#fff;
+}
+.hero-header .nav-toggle{ color:#1c2128; border-color:rgba(15,24,40,.14); background:rgba(255,255,255,.5); }
+.nav-toggle svg{ width:18px; height:18px; }
+.nav-toggle:focus-visible{ outline:2px solid #0e85ce; outline-offset:2px; }
+@media (min-width:860px){ .nav-toggle, .mnav{ display:none !important; } }
+.hero-header-inner, .site-header-inner{ position:relative; }
+.mnav{
+  position:absolute; top:calc(100% + 8px); right:max(18px, env(safe-area-inset-right,0px)); z-index:60;
+  min-width:220px; background:#fff; border:1px solid #e4e7eb; border-radius:14px; padding:8px;
+  box-shadow:0 24px 48px -20px rgba(15,24,40,.4); display:flex; flex-direction:column;
+}
+.mnav a{ display:block; padding:11px 14px; border-radius:9px; color:#1c2128; text-decoration:none; font-size:.92rem; font-weight:500; }
+.mnav a:hover, .mnav a:focus-visible{ background:#f1faff; color:#0e85ce; outline:none; }
+.mnav a[aria-current="page"]{ font-weight:700; color:#0e85ce; }
+.mnav hr{ border:none; border-top:1px solid #e4e7eb; margin:6px 4px; }
+
+/* ---------- footer contact links ---------- */
+.foot-contact-row a{ color:inherit; text-decoration:none; }
+.foot-contact-row a:hover{ color:#fff; }
+
+/* ---------- form status messages ---------- */
+.form-msg{ font-size:.86rem; line-height:1.5; border-radius:10px; padding:11px 14px; margin:0 0 16px; }
+.form-msg.err{ background:#fdf0ef; color:#9b2c22; border:1px solid #f3c9c4; }
+.form-msg a{ color:inherit; font-weight:600; }
+.form-done{ text-align:center; padding:18px 4px 6px; }
+.form-done .fd-icon{ width:56px; height:56px; border-radius:50%; background:#fff; color:#85bb25; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; box-shadow:0 10px 24px -14px rgba(15,24,40,.3); }
+.form-done .fd-icon svg{ width:26px; height:26px; }
+.form-done h3{ font-size:1.15rem; font-weight:700; margin:0 0 8px; }
+.form-done p{ color:#5b6670; font-size:.9rem; line-height:1.6; margin:0; }
+.hp-field{ position:absolute !important; left:-9999px !important; width:1px; height:1px; overflow:hidden; }
+button[aria-busy="true"]{ opacity:.7; cursor:progress; }
+
+/* buttons are links in several places: no underline */
+a.btn, a.btn-pill-cta{ text-decoration:none; }
+
+/* ---------- pinned header on inner pages (About / Services / Contact) ----------
+   At the top it looks exactly as designed (transparent over the photo).
+   As soon as the page scrolls it becomes the same frosted bar used on Home. */
+html{ scroll-padding-top:96px; }
+.site-header{ position:fixed !important; }
+.hdr-pill{
+  flex:1; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin:-8px -10px -8px -14px; padding:8px 10px 8px 14px; border-radius:14px;
+  border:1px solid transparent; background:transparent;
+  transition:background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.site-header .logo-on-light{ display:none; }
+.site-header.is-scrolled .logo-on-photo{ display:none; }
+.site-header.is-scrolled .logo-on-light{ display:block; }
+.site-header.is-scrolled .hdr-pill{
+  background:rgba(255,255,255,.82); border-color:rgba(255,255,255,.6); box-shadow:0 12px 28px -18px rgba(15,24,40,.35);
+  backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%);
+}
+.site-header.is-scrolled nav.links a{ color:#4b5661; }
+.site-header.is-scrolled nav.links a.active{ color:#1c2128; }
+.site-header.is-scrolled nav.links a.active::after{ background:var(--primary); }
+.site-header.is-scrolled .nav-login{ color:#4b5661; }
+.site-header.is-scrolled .nav-login:hover{ color:#1c2128; }
+.site-header.is-scrolled .nav-toggle{ color:#1c2128; border-color:rgba(15,24,40,.14); background:rgba(255,255,255,.5); }
+@media (prefers-reduced-motion:reduce){ .hdr-pill{ transition:none; } }
