@@ -21,3 +21,10 @@ export const COMPANY = {
 let attendm = "";
 try { attendm = localStorage.getItem("ajas_attendm_url") || ""; } catch { /* ignore */ }
 export const ATTENDM_URL = attendm || "";
+
+// AttendM's own server (the one the AttendM app signs in to). People with an AttendM login
+// can sign in to this website with it and open the Tools screen.
+// (To test another server, run in the browser console:  localStorage.ajas_attendm_api = "https://...")
+let attendmApi = "";
+try { attendmApi = localStorage.getItem("ajas_attendm_api") || ""; } catch { /* ignore */ }
+export const ATTENDM_API = (attendmApi || "https://test-env.bigbeetle.net").replace(/\/+$/, "");

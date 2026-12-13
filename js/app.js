@@ -27,7 +27,9 @@ function start() {
   userBtn.onclick = () => { pop.hidden = !pop.hidden; userBtn.setAttribute("aria-expanded", !pop.hidden); };
   document.addEventListener("click", (e) => { if (!e.target.closest(".usermenu")) pop.hidden = true; });
   document.getElementById("outBtn").onclick = () => { logout(); location.replace("../login.html"); };
-  document.getElementById("pwBtn").onclick = () => { pop.hidden = true; changePassword(); };
+  const pwBtn = document.getElementById("pwBtn");
+  if (u.source === "attendm") pwBtn.hidden = true; // AttendM passwords are changed inside AttendM
+  else pwBtn.onclick = () => { pop.hidden = true; changePassword(); };
 
   let cleanup = null, token = 0;
   async function route() {
