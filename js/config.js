@@ -15,3 +15,9 @@ export const COMPANY = {
   mobile: "09987464642",
   email: "anilzapate@ajasservices.com",
 };
+
+// Tools shown on the Tools screen. Set the address where the AttendM web app is published.
+// (To test another address, run in the browser console:  localStorage.ajas_attendm_url = "https://...")
+let attendm = "";
+try { attendm = localStorage.getItem("ajas_attendm_url") || ""; } catch { /* ignore */ }
+export const ATTENDM_URL = attendm || "";

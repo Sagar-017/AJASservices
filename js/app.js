@@ -1,5 +1,5 @@
 // Staff portal shell: checks sign-in, draws the menu, and opens the right screen.
-import { requireLogin, me, can, logout, pb, ROLE_LABEL, store } from "./api.js";
+import { requireLogin, me, can, isStaff, logout, pb, ROLE_LABEL, store } from "./api.js";
 import { esc, modal, toast, errMsg, busy } from "./util.js";
 
 const user = await requireLogin();
@@ -7,6 +7,8 @@ if (user) start();
 
 function routes() {
   const u = me(), r = [];
+  r.push({ id: "tools", label: "Tools", load: () => import("./views/tools.js") });
+  if (!isStaff(u)) return r; // members (no AJAS staff access) only see Tools
   r.push({ id: "planner", label: can.plan(u) ? "Planner" : "My Calendar", load: () => import("./views/planner.js") });
   if (can.audits(u)) r.push({ id: "audits", label: "Audits", load: () => import("./views/audits.js") });
   if (can.registrations(u)) {
@@ -29,7 +31,7 @@ function start() {
 
   let cleanup = null, token = 0;
   async function route() {
-    const id = location.hash.replace(/^#\/?/, "") || "planner";
+    const id = location.hash.replace(/^#\/?/, "") || (isStaff() ? "planner" : "tools");
     const r = list.find((x) => x.id === id) || list[0];
     nav.innerHTML = list.map((x) => `<a href="#/${x.id}" ${x.id === r.id ? 'aria-current="page"' : ""}>${esc(x.label)}</a>`).join("");
     cleanup?.(); cleanup = null; view.innerHTML = `<div class="spinner"></div>`;

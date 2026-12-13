@@ -29,12 +29,15 @@ export const pb = new PocketBase(PB_URL, store);
 pb.autoCancellation(false);
 
 // Sign-in uses the existing "users" collection. "ajas_staff" holds each person's AJAS role/access, matched by email.
+// Anyone with a valid login is a "member" and can open the Tools screen. Staff screens need an ajas_staff record.
 let staff = null;
-export const me = () => (pb.authStore.isValid ? staff : null);
+const memberStub = () => { const r = pb.authStore.record || {}; return { role: "member", email: r.email, name: r.name || r.email }; };
+export const me = () => (pb.authStore.isValid ? staff || memberStub() : null);
+export const isStaff = (u = me()) => !!u && u.role !== "member";
 async function loadStaff() {
   const email = (pb.authStore.record?.email || "").trim();
   try { staff = await pb.collection("ajas_staff").getFirstListItem(pb.filter("email = {:e} && disabled != true", { e: email })); }
-  catch (e) { if (e.status === 404) staff = null; else throw e; }
+  catch (e) { if (e.status === 404 || e.status === 403) staff = null; else throw e; }
   return staff;
 }
 export const isAdmin = (u = me()) => u?.role === "admin";
@@ -44,12 +47,12 @@ export const can = {
   registrations: (u = me()) => isAdmin(u) || u?.can_registrations === true,
   team: (u = me()) => isAdmin(u),
 };
-export const ROLE_LABEL = { admin: "Admin", hr: "HR", employee: "Employee" };
+export const ROLE_LABEL = { admin: "Admin", hr: "HR", employee: "Employee", member: "Member" };
 
 export async function login(email, password, remember) {
   store.remember = remember;
   const r = await pb.collection("users").authWithPassword(email.trim(), password);
-  if (!(await loadStaff())) { logout(); throw new Error("You are signed in to the system, but this email has not been given AJAS access yet. Please ask the Admin to add you under Team & access."); }
+  await loadStaff(); // no AJAS access record is fine: the person is a member and sees the Tools screen
   return r;
 }
 export function logout() { staff = null; pb.authStore.clear(); }
@@ -58,7 +61,7 @@ export function logout() { staff = null; pb.authStore.clear(); }
 // and refresh their name / access from the server every time the portal opens.
 export async function requireLogin() {
   if (!pb.authStore.isValid) { location.replace("../login.html?next=app"); return null; }
-  try { await pb.collection("users").authRefresh(); if (!(await loadStaff())) throw Object.assign(new Error("no access"), { status: 403 }); }
+  try { await pb.collection("users").authRefresh(); await loadStaff(); }
   catch (e) { if (e.status === 401 || e.status === 403 || e.status === 404) { logout(); location.replace("../login.html?next=app"); return null; } throw e; }
   return me();
 }

@@ -96,3 +96,17 @@ tr.weekend td.cell.can-add:hover { background: #d9dee4; }
   table.plan { font-size: 7pt; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   @page { size: A3 landscape; margin: 8mm; }
 }
+
+/* Tools screen */
+.tool-lead { color: var(--muted); margin: 0 0 1.1rem; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+.tool-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.25rem 1.1rem; box-shadow: 0 1px 2px rgba(15,37,55,.04); transition: box-shadow .15s, transform .15s; }
+.tool-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.tool-ic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: #e6eef6; color: var(--navy); margin-bottom: .8rem; }
+.tool-card h2 { margin: 0 0 .3rem; font-size: 1.15rem; color: var(--ink); }
+.tool-card p { margin: 0 0 .9rem; color: var(--text); font-size: .93rem; line-height: 1.5; }
+.tool-act { margin-bottom: .8rem; }
+.tool-act .btn[disabled] { cursor: not-allowed; opacity: .75; }
+.tool-card p.tool-hint { margin: .5rem 0 0; font-size: .82rem; color: var(--muted); }
+.tool-card p.tool-note { margin: 0; padding-top: .75rem; border-top: 1px solid var(--line); font-size: .82rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .tool-card { transition: none; } .tool-card:hover { transform: none; } }

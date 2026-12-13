@@ -19,6 +19,15 @@ Shared files: `assets/css/common.css` (font, logo, mobile menu, form messages),
 Logo: `assets/brand/ajas-logo.svg` (dark text) and `ajas-logo-white.svg` (for dark backgrounds).
 Font: Figtree (free, included in `assets/fonts`).
 
+## Tools screen (staff portal)
+After signing in at `login.html`, the portal opens on **Tools** for anyone who has a login but no AJAS staff access (a "member"), and staff get a **Tools** tab as well. Each tool is a card; AttendM is the first.
+
+* **Who can sign in:** anyone with a login in the PocketBase `users` collection. Staff screens (Planner, Audits, Registrations, Enquiries, Team) still need an `ajas_staff` record, so members only ever see Tools.
+* **New employees** create their account inside AttendM, then sign in here with the same email and password. There is no sign-up on this website.
+* **Connect AttendM:** set `ATTENDM_URL` in `js/config.js` to the address where the AttendM web app is published. Until it is set, the card shows "Not connected yet".
+* **Add another tool:** add one entry to `toolList()` in `js/views/tools.js`.
+* This only works for AttendM accounts that live in the same PocketBase `users` collection as this website. An AttendM that still keeps its own separate user list cannot sign in here.
+
 ## Where form submissions go
 
 - **Lecture sign-ups**: sessions added by Admin/HR in the portal (Audits) appear on the website automatically,
