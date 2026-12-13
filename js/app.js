@@ -2,7 +2,14 @@
 import { requireLogin, me, can, isStaff, logout, pb, ROLE_LABEL, store } from "./api.js";
 import { esc, modal, toast, errMsg, busy } from "./util.js";
 
-const user = await requireLogin();
+let user = null;
+try { user = await requireLogin(); }
+catch (e) { // server unreachable or another error: say so instead of spinning forever
+  console.error(e);
+  document.getElementById("view").innerHTML = `<div class="form-error" role="alert">${esc(errMsg(e))}
+    <p style="margin:.6rem 0 0"><button class="btn btn-ghost" type="button" onclick="location.reload()">Try again</button>
+    <a class="btn btn-ghost" href="../login.html">Back to sign in</a></p></div>`;
+}
 if (user) start();
 
 function routes() {

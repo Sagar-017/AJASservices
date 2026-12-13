@@ -66,7 +66,7 @@ export const can = {
 };
 export const ROLE_LABEL = { admin: "Admin", hr: "HR", employee: "Employee", member: "Member" };
 
-const withTimeout = (ms) => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+const withTimeout = (ms) => (AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
 const badLogin = () => Object.assign(new Error("Wrong email or password. Please try again."), { status: 400 });
 const noServer = () => Object.assign(new Error("Cannot reach the sign-in server right now. Please try again later."), { status: 0 });
 
