@@ -19,6 +19,18 @@ Shared files: `assets/css/common.css` (font, logo, mobile menu, form messages),
 Logo: `assets/brand/ajas-logo.svg` (dark text) and `ajas-logo-white.svg` (for dark backgrounds).
 Font: Figtree (free, included in `assets/fonts`).
 
+## Tools screen and sign-in
+`login.html` accepts two kinds of login:
+
+1. **AJAS website login** (PocketBase `users`). With an `ajas_staff` record the person gets the staff screens plus a **Tools** tab; without one they only see **Tools**.
+2. **AttendM login** (AttendM's own server, FastAPI + MongoDB). Email + password, or AttendM employee ID + password, exactly as in the AttendM app. These people only see **Tools**. They change their password in AttendM.
+
+The website tries the AJAS login first, then AttendM. If the AJAS server is down, AttendM logins still work, and the other way round.
+
+* **New employees** register inside AttendM, then sign in here with the same details. There is no sign-up on this website.
+* **Settings** (`js/config.js`): `ATTENDM_API` = AttendM's server (now `https://test-env.bigbeetle.net`, the address in the AttendM app's `src/utils/urls.js`); `ATTENDM_URL` = where the AttendM web app is published: `https://ajas-attendm.netlify.app` (Netlify site name `ajas-attendm`). Empty = card shows "Not connected yet".
+* **Add another tool:** one entry in `toolList()` in `js/views/tools.js`.
+
 ## Where form submissions go
 
 - **Lecture sign-ups**: sessions added by Admin/HR in the portal (Audits) appear on the website automatically,

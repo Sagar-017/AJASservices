@@ -1,12 +1,21 @@
 // Staff portal shell: checks sign-in, draws the menu, and opens the right screen.
-import { requireLogin, me, can, logout, pb, ROLE_LABEL, store } from "./api.js";
+import { requireLogin, me, can, isStaff, logout, pb, ROLE_LABEL, store } from "./api.js";
 import { esc, modal, toast, errMsg, busy } from "./util.js";
 
-const user = await requireLogin();
+let user = null;
+try { user = await requireLogin(); }
+catch (e) { // server unreachable or another error: say so instead of spinning forever
+  console.error(e);
+  document.getElementById("view").innerHTML = `<div class="form-error" role="alert">${esc(errMsg(e))}
+    <p style="margin:.6rem 0 0"><button class="btn btn-ghost" type="button" onclick="location.reload()">Try again</button>
+    <a class="btn btn-ghost" href="../login.html">Back to sign in</a></p></div>`;
+}
 if (user) start();
 
 function routes() {
   const u = me(), r = [];
+  r.push({ id: "tools", label: "Tools", load: () => import("./views/tools.js") });
+  if (!isStaff(u)) return r; // members (no AJAS staff access) only see Tools
   r.push({ id: "planner", label: can.plan(u) ? "Planner" : "My Calendar", load: () => import("./views/planner.js") });
   if (can.audits(u)) r.push({ id: "audits", label: "Audits", load: () => import("./views/audits.js") });
   if (can.registrations(u)) {
@@ -25,11 +34,13 @@ function start() {
   userBtn.onclick = () => { pop.hidden = !pop.hidden; userBtn.setAttribute("aria-expanded", !pop.hidden); };
   document.addEventListener("click", (e) => { if (!e.target.closest(".usermenu")) pop.hidden = true; });
   document.getElementById("outBtn").onclick = () => { logout(); location.replace("../login.html"); };
-  document.getElementById("pwBtn").onclick = () => { pop.hidden = true; changePassword(); };
+  const pwBtn = document.getElementById("pwBtn");
+  if (u.source === "attendm") pwBtn.hidden = true; // AttendM passwords are changed inside AttendM
+  else pwBtn.onclick = () => { pop.hidden = true; changePassword(); };
 
   let cleanup = null, token = 0;
   async function route() {
-    const id = location.hash.replace(/^#\/?/, "") || "planner";
+    const id = location.hash.replace(/^#\/?/, "") || (isStaff() ? "planner" : "tools");
     const r = list.find((x) => x.id === id) || list[0];
     nav.innerHTML = list.map((x) => `<a href="#/${x.id}" ${x.id === r.id ? 'aria-current="page"' : ""}>${esc(x.label)}</a>`).join("");
     cleanup?.(); cleanup = null; view.innerHTML = `<div class="spinner"></div>`;

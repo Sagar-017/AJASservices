@@ -15,3 +15,16 @@ export const COMPANY = {
   mobile: "09987464642",
   email: "anilzapate@ajasservices.com",
 };
+
+// Tools shown on the Tools screen. Set the address where the AttendM web app is published.
+// (To test another address, run in the browser console:  localStorage.ajas_attendm_url = "https://...")
+let attendm = "";
+try { attendm = localStorage.getItem("ajas_attendm_url") || ""; } catch { /* ignore */ }
+export const ATTENDM_URL = attendm || "https://ajas-attendm.netlify.app";
+
+// AttendM's own server (the one the AttendM app signs in to). People with an AttendM login
+// can sign in to this website with it and open the Tools screen.
+// (To test another server, run in the browser console:  localStorage.ajas_attendm_api = "https://...")
+let attendmApi = "";
+try { attendmApi = localStorage.getItem("ajas_attendm_api") || ""; } catch { /* ignore */ }
+export const ATTENDM_API = (attendmApi || "https://test-env.bigbeetle.net").replace(/\/+$/, "");

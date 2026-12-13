@@ -58,6 +58,7 @@
   .btn svg{ width:14px; height:14px; }
   .form-error{ font-size:.86rem; line-height:1.5; border-radius:10px; padding:11px 14px; margin:0 0 16px; background:#fdf0ef; color:#9b2c22; border:1px solid #f3c9c4; }
   .form-ok{ font-size:.86rem; line-height:1.5; border-radius:10px; padding:11px 14px; margin:0 0 16px; background:#f4fbe9; color:#3d5a0c; border:1px solid rgba(133,187,37,.35); }
+  .newhere{ margin:18px 0 0; text-align:center; color:var(--muted-foreground); font-size:.86rem; line-height:1.5; }
   #loggedIn p{ color:#4b5661; font-size:.92rem; line-height:1.55; }
   .foot{ position:relative; z-index:1; text-align:center; color:rgba(255,255,255,.55); font-size:.78rem; padding:0 18px 22px; }
 </style>
@@ -72,7 +73,7 @@
   <div class="card">
     <div class="eyebrow"><span class="ln"></span>Staff portal</div>
     <h1>Staff login</h1>
-    <p class="sub">Sign in to see your calendar, the planner and the registrations you have access to.</p>
+    <p class="sub">Sign in to open your tools, and the calendar, planner and registrations you have access to.</p>
     <div id="loggedIn" hidden>
       <p>You are signed in as <b id="who"></b>.</p>
       <a class="btn" href="app/index.html">Open portal</a>
@@ -81,10 +82,11 @@
     <form id="loginForm" novalidate>
       <div id="loginErr" class="form-error" role="alert" hidden></div>
       <div id="loginOk" class="form-ok" role="status" hidden></div>
-      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="email">Email or AttendM employee ID</label><input id="email" type="text" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="username" required></div>
       <div class="field"><label for="password">Password</label><div class="pw-wrap"><input id="password" type="password" autocomplete="current-password" required><button type="button" id="showPw" aria-controls="password">Show</button></div></div>
       <div class="row"><label class="check"><input type="checkbox" id="remember" checked> Keep me signed in</label><button type="button" class="linklike" id="forgot">Forgot password?</button></div>
       <button class="btn" type="submit">Sign in</button>
+      <p class="newhere">You can sign in with your AJAS login or your AttendM login. New employee? Create your account in AttendM first, then sign in here with the same details.</p>
     </form>
   </div>
 </main>
