@@ -20,7 +20,7 @@ export const COMPANY = {
 // (To test another address, run in the browser console:  localStorage.ajas_attendm_url = "https://...")
 let attendm = "";
 try { attendm = localStorage.getItem("ajas_attendm_url") || ""; } catch { /* ignore */ }
-export const ATTENDM_URL = attendm || "";
+export const ATTENDM_URL = attendm || "https://ajas-attendm.netlify.app";
 
 // AttendM's own server (the one the AttendM app signs in to). People with an AttendM login
 // can sign in to this website with it and open the Tools screen.

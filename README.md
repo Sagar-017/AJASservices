@@ -28,7 +28,7 @@ Font: Figtree (free, included in `assets/fonts`).
 The website tries the AJAS login first, then AttendM. If the AJAS server is down, AttendM logins still work, and the other way round.
 
 * **New employees** register inside AttendM, then sign in here with the same details. There is no sign-up on this website.
-* **Settings** (`js/config.js`): `ATTENDM_API` = AttendM's server (now `https://test-env.bigbeetle.net`, the address in the AttendM app's `src/utils/urls.js`); `ATTENDM_URL` = where the AttendM web app is published (empty = card shows "Not connected yet").
+* **Settings** (`js/config.js`): `ATTENDM_API` = AttendM's server (now `https://test-env.bigbeetle.net`, the address in the AttendM app's `src/utils/urls.js`); `ATTENDM_URL` = where the AttendM web app is published: `https://ajas-attendm.netlify.app` (Netlify site name `ajas-attendm`). Empty = card shows "Not connected yet".
 * **Add another tool:** one entry in `toolList()` in `js/views/tools.js`.
 
 ## Where form submissions go
